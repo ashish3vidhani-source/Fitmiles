@@ -52,6 +52,30 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 /* Version 3.0 UI cleanup: GPS tracker and logo removed from navigation and view */
 #page-tracker{display:none!important}
 [data-page="tracker"]{display:none!important}
+
+.plan-exercise{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px}
+.plan-emoji{width:42px;height:42px;border-radius:12px;background:#eff4e9;display:grid;place-items:center;font-size:23px}
+.plan-name{font-size:13px;font-weight:850}
+.plan-dose{font-size:11px;color:var(--muted);margin-top:4px}
+.plan-desc{font-size:11px;color:var(--muted);line-height:1.45;margin-top:5px}
+#guidedSession{position:relative}
+
+
+.todo-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.todo-row{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.todo-check{width:21px;height:21px;accent-color:#1b6b42}
+.todo-title{font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.todo-meta{font-size:10px;color:var(--muted);margin-top:4px}
+.todo-row.is-done .todo-title{text-decoration:line-through;color:var(--muted)}
+.todo-menu{position:relative}
+.todo-menu summary{list-style:none;cursor:pointer;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--ink)}
+.todo-menu summary::-webkit-details-marker{display:none}
+.todo-menu-options{position:absolute;right:0;top:38px;z-index:20;min-width:116px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0002;padding:5px;display:grid;gap:3px}
+.todo-menu-options button{border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:8px;font:inherit;font-size:12px;color:var(--ink)}
+.todo-menu-options button:active{background:#eef4e9}
+
+
+.activity-photos{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.activity-photos img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer}
 </style>
 </head>
 <body>
@@ -59,15 +83,15 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 <header class="hero">
  <h1>FIT MILES &amp;<br>MUSCLE</h1>
  <p>Your everyday fitness companion for running, strength training and building consistent habits.</p>
- <div class="hero-meta"><span class="chip">🏃 Running</span><span class="chip">💪 Strength</span><span class="chip">🚴 Cycling</span><span class="chip">💃 Zumba</span><span class="chip">🏆 32 Measurable Challenges</span></div>
+ <div class="hero-meta"><span class="chip">🏃 Running</span><span class="chip">💪 Strength</span><span class="chip">🚴 Cycling</span><span class="chip">💃 Zumba</span><span class="chip">🏆 22 Fitness Challenges</span></div>
 </header>
 <nav class="nav" id="nav">
- <button class="active" data-page="home">Home</button><button data-page="log">Run diary</button><button data-page="gym">Gym diary</button><button data-page="cycling">Cycling diary</button><button data-page="zumba">Zumba diary</button><button data-page="homeworkout">Home workout</button><button data-page="challenges">32 Challenges</button><button data-page="achievements">🏅 Achievements</button><button data-page="profile">👤 Profile</button><button data-page="moments">📸 Moments</button><button data-page="settings">Settings</button>
+ <button class="active" data-page="home">Home</button><button data-page="log">Run diary</button><button data-page="gym">Gym diary</button><button data-page="cycling">Cycling diary</button><button data-page="zumba">Zumba diary</button><button data-page="todos">✓ To-Do List</button><button data-page="challenges">22 Challenges</button><button data-page="achievements">🏅 Achievements</button><button data-page="profile">👤 Profile</button><button data-page="moments">📸 Moments</button><button data-page="reports">📊 Reports</button><button data-page="settings">Settings</button>
 </nav>
 <main>
 <section class="page active" id="page-home">
- <div class="stats"><div class="stat"><div class="num" id="runCount">0</div><div class="lbl">RUN SESSIONS</div></div><div class="stat"><div class="num" id="gymCount">0</div><div class="lbl">GYM SESSIONS</div></div><div class="stat"><div class="num" id="cyclingCount">0</div><div class="lbl">CYCLING</div></div><div class="stat"><div class="num" id="zumbaCount">0</div><div class="lbl">ZUMBA</div></div></div><div class="card"><div class="section-head"><div><h2 id="challengeHomeCount">0/32 challenges completed</h2><div class="sub">8 measurable challenges in each of your four activity categories.</div></div></div><div class="track"><div class="fill" id="homeChallengeFill"></div></div></div>
- <section class="section"><div class="section-head"><div><h2>Your fitness journey</h2><div class="sub">Run, lift and build consistency—one session at a time.</div></div></div><div class="card"><div class="tip">🏃 Record your distance, time and effort in Run Diary.</div><div class="tip">💪 Track your workouts and exercises in Gym Diary.</div><div class="tip">🚴 Record cycling rides and 💃 Zumba sessions in their own diaries.</div><div class="tip">🏆 Choose from 32 measurable challenges: 8 each for running, strength, cycling and Zumba.</div><div class="tip">👤 Get your own unique Member ID in Member Profile.</div><div class="tip">📸 Save race, gym, Zumba and cycling memories in Events & Moments.</div><div class="tip">🏅 Earn 10, 20 or 30 points per challenge and see your total in Achievements.</div><div class="tip">✓ Keep your progress backed up from Settings.</div></div></section>
+ <div class="stats"><div class="stat"><div class="num" id="runCount">0</div><div class="lbl">RUN SESSIONS</div></div><div class="stat"><div class="num" id="gymCount">0</div><div class="lbl">GYM SESSIONS</div></div><div class="stat"><div class="num" id="cyclingCount">0</div><div class="lbl">CYCLING</div></div><div class="stat"><div class="num" id="zumbaCount">0</div><div class="lbl">ZUMBA</div></div></div><div class="card"><div class="section-head"><div><h2 id="challengeHomeCount">0/22 challenges completed</h2><div class="sub">22 challenges across Running, Gym, Cycling and Zumba.</div></div></div><div class="track"><div class="fill" id="homeChallengeFill"></div></div></div>
+ <section class="section"><div class="section-head"><div><h2>Your fitness journey</h2><div class="sub">Run, lift and build consistency—one session at a time.</div></div></div><div class="card"><div class="tip">🏃 Record your distance, time and effort in Run Diary.</div><div class="tip">💪 Track your workouts and exercises in Gym Diary.</div><div class="tip">🚴 Record cycling rides and 💃 Zumba sessions in their own diaries.</div><div class="tip">🏆 Choose from 22 fitness challenges across running, gym, cycling and Zumba.</div><div class="tip">👤 Get your own unique Member ID in Member Profile.</div><div class="tip">📸 Attach multiple photos to each activity and save race memories in Events & Moments.</div><div class="tip">🏅 Earn 10, 20 or 30 points per challenge and see your total in Achievements.</div><div class="tip">✓ Keep your progress backed up from Settings.</div></div></section>
  <section class="section"><div class="section-head"><div><h2>Training reminders</h2></div></div><div class="card"><div class="tip">✓ Warm up for 5–10 minutes before exercise.</div><div class="tip">✓ Balance hard sessions with easy days and recovery.</div><div class="tip">✓ Increase running distance and workout loads gradually.</div><div class="tip">⚠ Stop if pain changes your movement. Seek urgent help for chest pain, fainting or severe unusual breathlessness.</div></div></section>
 </section>
 <section class="page" id="page-tracker">
@@ -85,22 +109,25 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  <div class="card">
  <div class="field"><label for="logDay">SESSION DATE</label><input id="logDay" type="date"></div>
  <div class="formgrid"><div class="field"><label for="actualKm">ACTUAL DISTANCE (KM)</label><input id="actualKm" type="number" min="0" step=".1" placeholder="e.g. 6.0"></div><div class="field"><label for="runTime">TIME</label><input id="runTime" placeholder="e.g. 42:30"></div></div>
+ <div class="formgrid"><div class="field"><label for="runCategory">RUN TYPE</label><select id="runCategory"><option>Moderate Run</option><option>Fast Run</option><option>Yo-Yo Test</option></select></div><div class="field"><label for="fastRunMinutes">FAST RUN TIME (MIN)</label><input id="fastRunMinutes" type="number" min="0" max="300" placeholder="10 or 20"></div><div class="field"><label for="yoYoCount">YO-YO TEST COUNT</label><input id="yoYoCount" type="number" min="0" step="1" value="0"></div></div>
  <div class="formgrid"><div class="field"><label for="runEffort">EFFORT</label><select id="runEffort"><option value="">Choose effort</option><option>Very easy</option><option>Easy</option><option>Moderate</option><option>Hard</option><option>Walk / recovery</option></select></div><div class="field"><label for="runDate">DATE</label><input id="runDate" type="date"></div></div>
  <div class="field"><label for="runNotes">NOTES / FEELINGS / VIDEO IDEA</label><textarea id="runNotes" placeholder="Energy, weather, how your legs felt, a moment to share..."></textarea></div>
+ <div class="field"><label for="runPhotos">ACTIVITY PHOTOS (SELECT MULTIPLE)</label><input id="runPhotos" type="file" accept="image/*" multiple><div class="sub">Add several photos as proof or memories for this run.</div></div>
  <button class="btn full" id="saveLog">Save run log</button><div class="reminderstatus" id="savedHint">Up to 2 entries per activity per day. Logs are stored locally in this browser.</div>
  </div>
- <section class="section"><div class="section-head"><div><h2>Saved sessions</h2><div class="sub">View your running and gym sessions together</div></div></div><div class="session-filter"><select id="sessionFilter" aria-label="Filter saved sessions"><option value="all">All sessions</option><option value="run">Running</option><option value="gym">Gym</option></select></div><div class="days" id="savedLogs"></div></section>
+ <section class="section"><div class="section-head"><div><h2>Saved running sessions</h2><div class="sub">Your saved Run Diary entries</div></div></div><div class="days" id="savedLogs"></div></section>
 </section>
 <section class="page" id="page-gym">
  <div class="section-head"><div><h2>Gym diary</h2><div class="sub">Log strength sessions alongside your running.</div></div></div>
  <div class="card">
   <div class="formgrid">
    <div class="field"><label for="gymDate">DATE</label><input id="gymDate" type="date"></div>
-   <div class="field"><label for="gymType">WORKOUT</label><select id="gymType"><option>Full body</option><option>Upper body</option><option>Lower body</option><option>Push</option><option>Pull</option><option>Legs</option><option>Core</option><option>Mobility</option></select></div>
+   <div class="field"><label for="gymType">WORKOUT</label><select id="gymType"><option>Cardio</option><option>Body Weight Exercises</option><option>Spiderman Challenge</option><option>Other Gym Workout</option></select></div>
    <div class="field"><label for="gymDuration">DURATION (MINUTES)</label><input id="gymDuration" type="number" min="1" max="300" placeholder="45"></div>
    <div class="field"><label for="gymEffort">EFFORT</label><select id="gymEffort"><option>Easy</option><option>Moderate</option><option>Hard</option></select></div>
   </div>
   <div class="field"><label for="gymNotes">EXERCISES / NOTES</label><textarea id="gymNotes" placeholder="e.g. Bench press 3×10, rows 3×12, plank 3×40 sec"></textarea></div>
+  <div class="field"><label for="gymPhotos">ACTIVITY PHOTOS (SELECT MULTIPLE)</label><input id="gymPhotos" type="file" accept="image/*" multiple><div class="sub">Add several workout photos.</div></div>
   <button class="btn full" id="saveGym">Save gym session</button><div class="reminderstatus">Workout entries are accepted for today only.</div>
  </div>
  <section class="section"><div class="section-head"><div><h2>Saved gym sessions</h2><div class="sub">Stored on this device in this browser.</div></div></div><div id="gymSessions" class="days"></div></section>
@@ -115,6 +142,7 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
    <div class="field"><label for="cyclingDuration">DURATION (MINUTES)</label><input id="cyclingDuration" type="number" min="1" max="600" placeholder="45"></div>
   </div>
   <div class="formgrid"><div class="field"><label for="cyclingEffort">EFFORT</label><select id="cyclingEffort"><option>Easy</option><option>Moderate</option><option>Hard</option></select></div><div class="field"><label for="cyclingNotes">NOTES</label><input id="cyclingNotes" placeholder="Route, weather, cadence..."></div></div>
+  <div class="field"><label for="cyclingPhotos">ACTIVITY PHOTOS (SELECT MULTIPLE)</label><input id="cyclingPhotos" type="file" accept="image/*" multiple><div class="sub">Add several ride photos.</div></div>
   <button class="btn full" id="saveCycling">Save cycling session</button>
  </div>
  <section class="section"><h2>Saved cycling sessions</h2><div class="days" id="cyclingSessions"></div></section>
@@ -124,35 +152,52 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  <div class="card">
   <div class="formgrid">
    <div class="field"><label for="zumbaDate">DATE</label><input id="zumbaDate" type="date"></div>
-   <div class="field"><label for="zumbaType">SESSION TYPE</label><select id="zumbaType"><option>Regular Zumba</option><option>Zumba Gold</option><option>Aqua-free dance fitness</option><option>Latin dance workout</option><option>Home dance session</option></select></div>
+   <div class="field"><label for="zumbaType">SESSION TYPE</label><select id="zumbaType"><option>Regular Zumba</option><option>Zumba Gold</option><option>Aqua-free dance fitness</option><option>Latin dance workout</option><option>Home dance session</option><option>Other</option></select></div>
    <div class="field"><label for="zumbaDuration">DURATION (MINUTES)</label><input id="zumbaDuration" type="number" min="1" max="300" placeholder="30"></div>
    <div class="field"><label for="zumbaEffort">INTENSITY</label><select id="zumbaEffort"><option>Low</option><option>Moderate</option><option>High</option></select></div>
   </div>
   <div class="field"><label for="zumbaNotes">SONGS / NOTES</label><textarea id="zumbaNotes" placeholder="Songs, moves practised, energy level..."></textarea></div>
+  <div class="field"><label for="zumbaPhotos">ACTIVITY PHOTOS (SELECT MULTIPLE)</label><input id="zumbaPhotos" type="file" accept="image/*" multiple><div class="sub">Add several Zumba photos.</div></div>
   <button class="btn full" id="saveZumba">Save Zumba session</button>
  </div>
  <section class="section"><h2>Saved Zumba sessions</h2><div class="days" id="zumbaSessions"></div></section>
 </section>
-<section class="page" id="page-homeworkout">
- <div class="section-head"><div><h2>Home bodyweight workouts</h2><div class="sub">No gym equipment needed. Choose a focus and follow the exercise guide.</div></div></div>
- <div class="card"><div class="eyebrow">QUICK START</div><h3 style="margin:7px 0">Beginner full-body circuit</h3><p class="sub">2 rounds · Rest 45–75 seconds between exercises. Move slowly and keep good form.</p><div class="tip">10 chair or bodyweight squats · 8 wall/incline push-ups · 10 glute bridges · 8 reverse lunges per side · 20-second plank · 8 bird dogs per side</div></div>
-
- <div class="filters" id="workoutFilters"><button class="filter active" data-wfilter="All">All exercises</button><button class="filter" data-wfilter="Full body">Full body</button><button class="filter" data-wfilter="Upper body">Upper body</button><button class="filter" data-wfilter="Lower body">Lower body</button><button class="filter" data-wfilter="Core">Core</button><button class="filter" data-wfilter="Mobility">Mobility</button></div>
- <div class="days" id="workoutList"></div>
- <p class="smallprint">Start with an easy variation and stop if you feel sharp pain, dizziness or unusual breathlessness. Use a stable chair/wall and clear floor space. The suggested reps are starting points, not targets you must force.</p>
+<section class="page" id="page-todos">
+ <div class="section-head"><div><h2>Fitness To-Do List</h2><div class="sub">Keep your daily fitness tasks here. Tasks stay until you manually delete them.</div></div></div>
+ <div class="card">
+  <div class="field"><label for="todoInput">ADD A TASK</label><input id="todoInput" maxlength="100" placeholder="e.g. Complete 20-minute walk"></div>
+  <button class="btn full" id="addTodo">+ Add task</button>
+  <div class="eyebrow" style="margin-top:16px">QUICK-ADD FITNESS TASKS</div>
+  <div class="todo-suggestions" id="todoSuggestions">
+   <button class="filter" data-suggest="Warm up before workout">🤸 Warm up</button>
+   <button class="filter" data-suggest="Complete today's workout">💪 Complete workout</button>
+   <button class="filter" data-suggest="Stretch after training">🧘 Stretch</button>
+   <button class="filter" data-suggest="Record today's activity in diary">📝 Update activity diary</button>
+   <button class="filter" data-suggest="Prepare water and recovery">💧 Hydration & recovery</button>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="num" id="todoTotal">0</div><div class="lbl">TOTAL TASKS</div></div>
+  <div class="stat"><div class="num" id="todoDone">0</div><div class="lbl">COMPLETED</div></div>
+  <div class="stat"><div class="num" id="todoPending">0</div><div class="lbl">PENDING</div></div>
+ </div>
+ <div class="section-head"><div><h2>Your tasks</h2><div class="sub">Tick a task when it is done. Use the three-dot menu to edit or delete it.</div></div></div>
+ <div class="days" id="todoList"></div>
 </section>
+
 <section class="page" id="page-challenges">
- <div class="section-head"><div><h2>32 measurable fitness challenges</h2><div class="sub">32 measurable challenges: 8 each for Running, Strength, Cycling and Zumba. Challenges use only distance and duration fields saved in your activity diaries. All completion and points are automatic.</div></div></div>
- <div class="stats"><div class="stat"><div class="num" id="challengeDone">0/32</div><div class="lbl">CHALLENGES DONE</div></div><div class="stat"><div class="num" id="challengePercent">0%</div><div class="lbl">COMPLETION</div></div><div class="stat"><div class="num" id="challengeLeft">32</div><div class="lbl">LEFT TO TRY</div></div></div>
+ <div class="section-head"><div><h2>Activity Challenges</h2><div class="sub">22 activity targets across Running, Gym, Cycling and Zumba. Progress uses all saved entries. Activities are never deleted automatically.</div></div></div>
+ 
+ <div class="stats"><div class="stat"><div class="num" id="challengeDone">0/22</div><div class="lbl">CHALLENGES DONE</div></div><div class="stat"><div class="num" id="challengePercent">0%</div><div class="lbl">COMPLETION</div></div><div class="stat"><div class="num" id="challengeLeft">22</div><div class="lbl">LEFT TO TRY</div></div></div>
  <div class="track"><div class="fill" id="challengeFill"></div></div>
- <div class="filters" id="challengeFilters"><button class="filter active" data-cfilter="All">All 32</button><button class="filter" data-cfilter="Running">🏃 Running (8)</button><button class="filter" data-cfilter="Strength">💪 Strength (8)</button><button class="filter" data-cfilter="Cycling">🚴 Cycling (8)</button><button class="filter" data-cfilter="Zumba">💃 Zumba (8)</button><button class="filter" data-cfilter="Beginner">Beginner</button><button class="filter" data-cfilter="Intermediate">Intermediate</button><button class="filter" data-cfilter="Advanced">Advanced</button></div>
+ <div class="filters" id="challengeFilters"><button class="filter active" data-cfilter="All">All 22</button><button class="filter" data-cfilter="Running">🏃 Running (6)</button><button class="filter" data-cfilter="Gym">💪 Gym (6)</button><button class="filter" data-cfilter="Cycling">🚴 Cycling (6)</button><button class="filter" data-cfilter="Zumba">💃 Zumba (4)</button><button class="filter" data-cfilter="Beginner">Beginner</button><button class="filter" data-cfilter="Intermediate">Intermediate</button><button class="filter" data-cfilter="Advanced">Advanced</button></div>
  <div class="days" id="challengeList"></div>
- <p class="smallprint">Scale reps and distance to your current ability. Rest when needed; stop if you feel pain, dizziness or unusual breathlessness. All challenges are verified automatically from your saved diary entries. No manual completion is available. These are optional challenges, not a substitute for a balanced training plan.</p>
+ <p class="smallprint">Scale reps and distance to your current ability. Rest when needed; stop if you feel pain, dizziness or unusual breathlessness. Progress is calculated from all saved entries. Entries are never automatically deleted. These are optional challenges, not a substitute for a balanced training plan.</p>
 </section>
 <section class="page" id="page-achievements">
  <div class="section-head"><div><h2>Your achievements</h2><div class="sub">Earn 10 points for every saved activity, plus points for automatically completed challenges.</div></div></div>
  <div class="result"><div class="sub" style="color:#d1ddd4">TOTAL FITNESS POINTS</div><div class="big" id="achievementPoints">0 pts</div><p id="achievementSummary">Complete challenges to earn points across all four activities.</p></div>
- <div class="stats"><div class="stat"><div class="num" id="achievementCount">0/32</div><div class="lbl">CHALLENGES UNLOCKED</div></div><div class="stat"><div class="num" id="achievementNext">10</div><div class="lbl">NEXT CHALLENGE POINTS</div></div><div class="stat"><div class="num" id="achievementLevel">Starter</div><div class="lbl">YOUR LEVEL</div></div></div>
+ <div class="stats"><div class="stat"><div class="num" id="achievementCount">0/22</div><div class="lbl">CHALLENGES UNLOCKED</div></div><div class="stat"><div class="num" id="achievementNext">10</div><div class="lbl">NEXT CHALLENGE POINTS</div></div><div class="stat"><div class="num" id="achievementLevel">Starter</div><div class="lbl">YOUR LEVEL</div></div></div>
  <section class="section"><div class="section-head"><div><h2>Points by activity</h2><div class="sub">Each saved activity earns 10 points. Challenge points are added separately.</div></div></div><div class="days" id="achievementCategories"></div></section>
  <section class="section"><div class="section-head"><div><h2>Unlocked achievements</h2><div class="sub">Your completed challenges and points earned.</div></div></div><div class="days" id="achievementList"></div></section>
  <p class="smallprint">Activity points: 10 for each saved Run, Gym, Cycling or Zumba diary entry. Challenge points are additional: Beginner = 10, Intermediate = 20, Advanced = 30. Editing the same run entry does not award points again; deleting an activity removes its activity points.</p>
@@ -172,7 +217,7 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  <section class="section"><div class="section-head"><div><h2>Your fitness summary</h2><div class="sub">Your activity and achievement totals.</div></div></div>
   <div class="stats">
    <div class="stat"><div class="num" id="profilePoints">0</div><div class="lbl">POINTS</div></div>
-   <div class="stat"><div class="num" id="profileChallenges">0/32</div><div class="lbl">CHALLENGES</div></div>
+   <div class="stat"><div class="num" id="profileChallenges">0/22</div><div class="lbl">CHALLENGES</div></div>
    <div class="stat"><div class="num" id="profileRuns">0</div><div class="lbl">RUNS</div></div>
    <div class="stat"><div class="num" id="profileGym">0</div><div class="lbl">GYM</div></div>
   </div>
@@ -201,6 +246,14 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  </section>
  <p class="smallprint">Photos and memories are saved in this browser on this device. Export a backup from Settings before clearing browser data or changing phones.</p>
 </section>
+<section class="page" id="page-reports">
+ <div class="section-head"><div><h2>Weekly & Monthly Reports</h2><div class="sub">A summary of your saved Running, Gym, Cycling and Zumba sessions.</div></div></div>
+ <div class="filters" id="reportFilters"><button class="filter active" data-report="week">This week</button><button class="filter" data-report="month">This month</button></div>
+ <div class="card"><div class="eyebrow" id="reportPeriodLabel">LAST 7 DAYS</div><div class="stats"><div class="stat"><div class="num" id="reportSessions">0</div><div class="lbl">SESSIONS</div></div><div class="stat"><div class="num" id="reportActiveDays">0</div><div class="lbl">ACTIVE DAYS</div></div><div class="stat"><div class="num" id="reportMinutes">0</div><div class="lbl">TOTAL MINUTES</div></div></div></div>
+ <div class="stats"><div class="stat"><div class="num" id="reportRunKm">0.0</div><div class="lbl">RUN KM</div></div><div class="stat"><div class="num" id="reportCycleKm">0.0</div><div class="lbl">CYCLING KM</div></div><div class="stat"><div class="num" id="reportPhotos">0</div><div class="lbl">PHOTOS SAVED</div></div></div>
+ <section class="section"><div class="section-head"><div><h2>Activity breakdown</h2><div class="sub">Session count and recorded time by activity.</div></div></div><div class="days" id="reportBreakdown"></div></section>
+ <p class="smallprint">Reports use the dates and details saved in your diaries. Running time is included when entered as minutes:seconds or hours:minutes:seconds. Missing durations are not estimated. Weekly report covers the last 7 calendar days including today; monthly report covers the current calendar month.</p>
+</section>
 <section class="page" id="page-settings">
  <div class="section-head"><div><h2>Settings</h2><div class="sub">Manage reminders and protect your fitness data.</div></div></div>
  <div class="card">
@@ -214,26 +267,29 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 </main>
 <p class="smallprint">FIT MILES & MUSCLE · FITNESS COMPANION 4.0<br>Training guide only. Adapt the plan to your fitness and recovery; seek medical advice for concerning symptoms.</p>
 </div>
-<div class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="log"><span>▤</span>Run diary</button><button data-page="gym"><span>💪</span>Gym</button><button data-page="challenges"><span>🏆</span>Challenges</button><button data-page="achievements"><span>🏅</span>Achievements</button><button data-page="profile"><span>👤</span>Profile</button><button data-page="moments"><span>📸</span>Moments</button></div>
+<div class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="log"><span>▤</span>Run diary</button><button data-page="gym"><span>💪</span>Gym</button><button data-page="challenges"><span>🏆</span>Challenges</button><button data-page="achievements"><span>🏅</span>Achievements</button><button data-page="profile"><span>👤</span>Profile</button><button data-page="moments"><span>📸</span>Moments</button><button data-page="reports"><span>📊</span>Reports</button></div>
 <div class="toast" id="toast"></div>
 <script>
 const KEY="fit_miles_muscle_road21k_v2";
-function fresh(){return {logs:{},gymLogs:[],cyclingLogs:[],zumbaLogs:[],challengeDone:[],challengeSetVersion:3,profile:{name:"",memberId:""},moments:[],reminderTime:"05:30",reminder:"off"}}
+function fresh(){return {logs:{},gymLogs:[],cyclingLogs:[],zumbaLogs:[],challengeDone:[],challengeSetVersion:3,profile:{name:"",memberId:""},moments:[],todos:[],reminderTime:"05:30",reminder:"off"}}
 function load(){try{return {...fresh(),...(JSON.parse(localStorage.getItem(KEY))||{})}}catch(e){return fresh()}}
 let state=load();
 Object.keys(state.logs||{}).forEach(date=>{const value=state.logs[date];if(value&&!Array.isArray(value))state.logs[date]=[value]});
 // One-time migration: clear old manually marked challenge IDs; only diary-verified awards count now.
 if(state.challengeSetVersion!==3){state.challengeDone=[];state.challengeSetVersion=3;}
 state.profile=state.profile||{name:"",memberId:""};
-state.moments=state.moments||[];
+state.moments=state.moments||[];state.todos=state.todos||[];
 const momentCategoryMap={"Marathon":"Running events","Half Marathon":"Running events","Gym Event":"Gym events","Zumba Class":"Zumba events","Cycling Event":"Cycling events"};
 state.moments.forEach(m=>{if(momentCategoryMap[m.category])m.category=momentCategoryMap[m.category];else if(!["Running events","Gym events","Cycling events","Zumba events","Others"].includes(m.category))m.category="Others";});
 function makeMemberId(){const bytes=new Uint8Array(4);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<4;i++)bytes[i]=Math.floor(Math.random()*256);return "FMM-"+Array.from(bytes).map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase()}
 if(!state.profile.memberId)state.profile.memberId=makeMemberId();
 try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
 
-function persist(){localStorage.setItem(KEY,JSON.stringify(state));gpsRefresh();gpsDraw();renderDashboard();renderSavedLogs();if(typeof renderChallenges==="function")renderChallenges();if(typeof renderAchievements==="function")renderAchievements();if(typeof renderProfile==="function")renderProfile()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));gpsRefresh();gpsDraw();renderDashboard();renderSavedLogs();if(typeof renderReports==="function"&&document.getElementById("page-reports"))renderReports();if(typeof renderChallenges==="function")renderChallenges();if(typeof renderAchievements==="function")renderAchievements();if(typeof renderProfile==="function")renderProfile()}
 function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display="none",2200)}
+async function compressActivityPhoto(file){if(!file.type.startsWith("image/"))throw Error("Choose image files only");return await new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=reject;r.onload=()=>{const im=new Image();im.onerror=reject;im.onload=()=>{const max=1100,scale=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.68))};im.src=r.result};r.readAsDataURL(file)})}
+async function selectedActivityPhotos(id){const input=document.getElementById(id),files=Array.from(input.files||[]);if(files.length>12)throw Error("Please select up to 12 photos per activity");const photos=[];for(const f of files)photos.push(await compressActivityPhoto(f));return photos}
+function showActivityPhotos(parent,photos){if(!photos||!photos.length)return;const wrap=document.createElement("div");wrap.className="activity-photos";photos.forEach(src=>{const im=document.createElement("img");im.src=src;im.alt="Activity memory";im.onclick=()=>{const w=window.open();if(w){const image=w.document.createElement("img");image.src=src;image.style="max-width:100%;height:auto";w.document.body.style="margin:0;background:#111";w.document.body.appendChild(image)}};wrap.appendChild(im)});parent.appendChild(wrap)}
 function renderDashboard(){
  document.getElementById("runCount").textContent=Object.values(state.logs||{}).reduce((sum,value)=>sum+(Array.isArray(value)?value.filter(x=>x&&x.saved).length:(value&&value.saved?1:0)),0);
  document.getElementById("gymCount").textContent=(state.gymLogs||[]).length;
@@ -244,27 +300,19 @@ function renderDashboard(){
  document.getElementById("homeChallengeFill").style.width=(done/challenges.length*100)+"%";
 }
 function renderSavedLogs(){
- const el=document.getElementById("savedLogs");if(!el)return;el.innerHTML="";
- const filter=document.getElementById("sessionFilter")?.value||"all";let entries=[];
- if(filter==="all"||filter==="run")Object.entries(state.logs||{}).forEach(([date,value])=>(Array.isArray(value)?value:[value]).forEach((run,index)=>{if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&run&&run.saved)entries.push({kind:"run",date,data:run,index})}));
- if(filter==="all"||filter==="gym")(state.gymLogs||[]).forEach((g,i)=>entries.push({kind:"gym",date:g.date||"",data:g,index:i}));
+ const el=document.getElementById("savedLogs");if(!el)return;el.innerHTML="";let entries=[];
+ Object.entries(state.logs||{}).forEach(([date,value])=>(Array.isArray(value)?value:[value]).forEach((run,index)=>{if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&run&&run.saved)entries.push({date,data:run,index})}));
  entries.sort((a,b)=>b.date.localeCompare(a.date));
- if(!entries.length){el.innerHTML='<div class="card sub">No saved sessions in this category yet.</div>';return}
+ if(!entries.length){el.innerHTML='<div class="card sub">No saved running sessions yet. Save your first run above.</div>';return}
  entries.forEach(item=>{
-  const {kind,date,data}=item;let node=document.createElement("div");node.className="day";
-  if(kind==="run"){
-   node.innerHTML=`<div class="daynum">🏃</div><div><div class="daytitle">Running · ${date} · ${data.km||"—"} km</div><div class="daynote">${[data.time,data.effort,data.notes].filter(Boolean).join(" · ")}</div></div><div class="actions" style="margin:0;gap:5px"><button class="btn light" style="padding:8px" data-edit="${item.index}">Edit</button><button class="btn light" style="padding:8px;color:#a12c2c" data-runremove="${item.index}">Delete</button></div>`;
-   node.querySelector('[data-edit]').onclick=()=>{editingRunIndex=item.index;document.querySelector('[data-page="log"]').click();document.getElementById("logDay").value=date;fillLog();window.scrollTo({top:0,behavior:"smooth"})};
-   node.querySelector('[data-runremove]').onclick=()=>{if(confirm("Delete this running session?")){const runs=state.logs[date]||[];if(Array.isArray(runs)){runs.splice(item.index,1);if(!runs.length)delete state.logs[date];else state.logs[date]=runs}else delete state.logs[date];if(editingRunIndex===item.index)editingRunIndex=-1;persist();toast("Running session deleted")}};
-  }else{
-   node.innerHTML=`<div class="daynum">💪</div><div><div class="daytitle">Gym · ${data.type||"Workout"} · ${date}</div><div class="daynote">${[data.duration?data.duration+" min":"",data.effort,data.notes].filter(Boolean).join(" · ")}</div></div><button class="btn light" style="padding:8px" data-gymremove="${item.index}">Delete</button>`;
-   node.querySelector("button").onclick=()=>{if(confirm("Delete this gym session?")){state.gymLogs.splice(item.index,1);persist();renderGym();renderSavedLogs()}};
-  }
+  const {date,data}=item;let node=document.createElement("div");node.className="day";
+  node.innerHTML=`<div class="daynum">🏃</div><div><div class="daytitle">Running · ${date} · ${data.km||"—"} km</div><div class="daynote">${[data.time,data.effort,data.notes].filter(Boolean).join(" · ")}</div></div><details class="todo-menu"><summary aria-label="Running session options">⋮</summary><div class="todo-menu-options"><button type="button" data-run-action="edit">✏️ Edit</button><button type="button" data-run-action="delete">🗑 Delete</button></div></details>`;
+  showActivityPhotos(node,data.photos||[]);node.querySelector('[data-run-action="edit"]').onclick=()=>{editingRunIndex=item.index;document.querySelector('[data-page="log"]').click();document.getElementById("logDay").value=date;fillLog();window.scrollTo({top:0,behavior:"smooth"})};
+  node.querySelector('[data-run-action="delete"]').onclick=()=>{if(confirm("Delete this running session?")){const runs=state.logs[date]||[];if(Array.isArray(runs)){runs.splice(item.index,1);if(!runs.length)delete state.logs[date];else state.logs[date]=runs}else delete state.logs[date];if(editingRunIndex===item.index)editingRunIndex=-1;persist();toast("Running session deleted")}};
   el.appendChild(node);
  });
 }
-document.getElementById("sessionFilter").addEventListener("change",renderSavedLogs);
-function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="log")fillLog();if(page==="gym")renderGym();if(page==="cycling")renderActivityLogs("cycling");if(page==="zumba")renderActivityLogs("zumba");if(page==="homeworkout")renderHomeExercises();if(page==="challenges")renderChallenges();if(page==="achievements")renderAchievements();if(page==="profile")renderProfile();if(page==="moments")renderMoments();window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="log")fillLog();if(page==="gym")renderGym();if(page==="cycling")renderActivityLogs("cycling");if(page==="zumba")renderActivityLogs("zumba");if(page==="todos")renderTodos();if(page==="challenges")renderChallenges();if(page==="achievements")renderAchievements();if(page==="profile")renderProfile();if(page==="moments")renderMoments();if(page==="reports")renderReports();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 const logDay=document.getElementById("logDay");logDay.value=new Date().toISOString().slice(0,10);
 let editingRunIndex=-1;
@@ -276,111 +324,108 @@ lockDateToToday("logDay");lockDateToToday("runDate");lockDateToToday("gymDate");
 document.getElementById("runDate").onchange=()=>{if(document.getElementById("runDate").value!==localToday()){lockDateToToday("runDate");toast("You can only submit a run for today")}};
 document.getElementById("gymDate").onchange=()=>{if(document.getElementById("gymDate").value!==localToday()){lockDateToToday("gymDate");toast("You can only submit a gym session for today")}};
 logDay.onchange=()=>{const today=localToday();if(logDay.value!==today){logDay.value=today;toast("You can only submit a run for today")};fillLog()};
-document.getElementById("saveLog").onclick=()=>{
+document.getElementById("saveLog").onclick=async()=>{
  const d=logDay.value,today=localToday(),runDate=document.getElementById("runDate").value;
- if(d!==today||runDate!==today){lockDateToToday("logDay");lockDateToToday("runDate");toast("Run entries can only be submitted for today");return}
+ if(!runDate){toast("Choose a run date");return}
  state.logs=state.logs||{};let dayRuns=state.logs[d]||[];if(!Array.isArray(dayRuns))dayRuns=[dayRuns];
  if(editingRunIndex<0&&dayRuns.length>=2){toast("Maximum 2 running entries per day");return}
- const entry={km:document.getElementById("actualKm").value,time:document.getElementById("runTime").value,effort:document.getElementById("runEffort").value,date:today,notes:document.getElementById("runNotes").value,saved:true};
+ let newPhotos;try{newPhotos=await selectedActivityPhotos("runPhotos")}catch(err){toast(err.message||"Could not load photos");return}
+ const previous=(editingRunIndex>=0&&dayRuns[editingRunIndex])||{};const entry={photos:[...(previous.photos||[]),...newPhotos],runCategory:document.getElementById("runCategory").value,fastMinutes:document.getElementById("fastRunMinutes").value||0,yoYoCount:document.getElementById("yoYoCount").value||0,km:document.getElementById("actualKm").value,time:document.getElementById("runTime").value,effort:document.getElementById("runEffort").value,date:today,notes:document.getElementById("runNotes").value,saved:true};
  if(editingRunIndex>=0&&editingRunIndex<dayRuns.length)dayRuns[editingRunIndex]=entry;else dayRuns.push(entry);
- state.logs[d]=dayRuns;editingRunIndex=-1;persist();fillLog();toast("Today's run saved")
+ state.logs[d]=dayRuns;editingRunIndex=-1;try{persist()}catch(err){toast("Storage is full. Remove some photos or export a backup.");return}document.getElementById("runPhotos").value="";fillLog();toast("Today's run saved")
 };
-function renderGym(){const el=document.getElementById("gymSessions");if(!el)return;el.innerHTML="";const items=state.gymLogs||[];if(!items.length){el.innerHTML='<div class="card sub">No gym sessions yet. Save your first workout above.</div>';return}items.slice().reverse().forEach((g,i)=>{const n=document.createElement("article");n.className="day";n.innerHTML=`<div class="daynum">💪</div><div><div class="daytitle">${g.type} · ${g.duration||"—"} min</div><div class="daynote">${[g.date,g.effort,g.notes].filter(Boolean).join(" · ")}</div></div><button class="btn light" style="padding:8px" data-remove="${items.length-1-i}">Delete</button>`;n.querySelector("button").onclick=()=>{if(confirm("Delete this gym session?")){state.gymLogs.splice(items.length-1-i,1);persist();renderGym()}};el.appendChild(n)})}
-document.getElementById("saveGym").onclick=()=>{const date=document.getElementById("gymDate").value,today=localToday();if(date!==today){lockDateToToday("gymDate");toast("Gym sessions can only be submitted for today");return}state.gymLogs=state.gymLogs||[];if(state.gymLogs.filter(x=>x.date===today).length>=2){toast("Maximum 2 gym entries per day");return}state.gymLogs.push({date:today,type:document.getElementById("gymType").value,duration:document.getElementById("gymDuration").value,effort:document.getElementById("gymEffort").value,notes:document.getElementById("gymNotes").value});persist();renderGym();document.getElementById("gymDuration").value="";document.getElementById("gymNotes").value="";toast("Today's gym session saved")};
-const homeExercises=[
-["Bodyweight squat","Lower body","3 sets × 10–15 reps","Stand feet about shoulder-width. Sit hips back and bend knees, then stand tall. Keep heels down.","Use a chair behind you; squat only as deep as comfortable."],
-["Reverse lunge","Lower body","2 sets × 8 reps per side","Step one foot back, bend both knees within a comfortable range, then push through the front foot to return.","Hold a wall for balance or use a shorter step."],
-["Glute bridge","Lower body","3 sets × 12 reps","Lie on your back with knees bent. Squeeze glutes and lift hips until torso and thighs align; lower slowly.","Use a smaller lift if your back feels uncomfortable."],
-["Calf raise","Lower body","3 sets × 15 reps","Stand tall and rise onto the balls of your feet. Pause, then lower with control.","Hold a wall or chair for balance."],
-["Wall push-up","Upper body","3 sets × 10–15 reps","Hands on wall at chest height. Bend elbows to bring chest toward wall, then press away.","Stand closer to the wall to make it easier."],
-["Incline push-up","Upper body","3 sets × 6–12 reps","Place hands on a sturdy counter or bench. Keep body straight and lower chest toward the edge.","Choose a higher, stable surface."],
-["Knee push-up","Upper body","2 sets × 5–10 reps","Hands under shoulders, knees on mat. Keep a straight line from knees to head and lower with control.","Return to wall push-ups if form breaks."],
-["Pike push-up","Upper body","2 sets × 5–8 reps","Start in an inverted V shape. Bend elbows to lower head gently toward floor, then press up.","Keep knees bent and reduce the range."],
-["Arm circles","Upper body","2 sets × 20 seconds each way","Extend arms to sides and make small controlled circles, then reverse direction.","Make smaller circles if shoulders feel strained."],
-["Forearm plank","Core","3 sets × 15–30 seconds","Elbows under shoulders, legs extended. Brace gently and keep hips level; breathe normally.","Place knees down and keep a straight line from knees to head."],
-["Dead bug","Core","2 sets × 8 reps per side","Lie on back, arms up and knees bent. Slowly extend opposite arm and leg without arching lower back.","Move one limb at a time."],
-["Bird dog","Core","2 sets × 8 reps per side","On hands and knees, extend opposite arm and leg. Keep hips steady, pause, then switch.","Slide toes along floor instead of lifting the leg."],
-["Side plank","Core","2 sets × 10–20 seconds per side","Support on one forearm, stack or stagger feet and lift hips. Keep shoulders relaxed.","Bend knees and support from knees."],
-["Mountain climber","Full body","2 sets × 20 seconds","From high plank, bring one knee toward chest at a time. Keep hands under shoulders.","Slow march one foot forward at a time."],
-["March in place","Full body","3 sets × 45 seconds","Stand tall and march comfortably, swinging arms naturally.","Keep steps low and hold support if needed."],
-["Cat-cow mobility","Mobility","2 sets × 8 slow cycles","On hands and knees, gently round your back, then extend through the spine without forcing the neck.","Use a smaller comfortable range."],
-["Hip flexor stretch","Mobility","2 × 20 seconds per side","Half-kneel with one foot forward. Gently tuck pelvis and shift forward until front of rear hip stretches.","Place padding under the back knee and avoid arching your back."],
-["Child's pose","Mobility","2 × 20–30 seconds","Kneel, sit hips toward heels and reach arms forward while breathing slowly.","Keep knees wider or use a cushion; skip if knees hurt."]
-];
-let workoutFilter="All";
-function renderHomeExercises(){const el=document.getElementById("workoutList");if(!el)return;el.innerHTML="";homeExercises.filter(x=>workoutFilter==="All"||x[1]===workoutFilter).forEach(x=>{const n=document.createElement("article");n.className="card";n.innerHTML=`<div class="section-head"><div><div class="daytitle">${x[0]}</div><div class="daynote">${x[1]} · ${x[2]}</div></div><span class="tag easy">No equipment</span></div><div class="tip">${x[3]}</div><div class="sub"><b>Easier option:</b> ${x[4]}</div>`;el.appendChild(n)})}
-document.getElementById("workoutFilters").onclick=e=>{const b=e.target.closest("[data-wfilter]");if(!b)return;workoutFilter=b.dataset.wfilter;document.querySelectorAll("[data-wfilter]").forEach(x=>x.classList.toggle("active",x===b));renderHomeExercises()};
+function renderGym(){const el=document.getElementById("gymSessions");if(!el)return;el.innerHTML="";const items=state.gymLogs||[];if(!items.length){el.innerHTML='<div class="card sub">No gym sessions yet. Save your first workout above.</div>';return}items.slice().reverse().forEach((g,i)=>{const n=document.createElement("article");n.className="day";n.innerHTML=`<div class="daynum">💪</div><div><div class="daytitle">${g.type} · ${g.duration||"—"} min</div><div class="daynote">${[g.date,g.effort,g.notes].filter(Boolean).join(" · ")}</div></div><button class="btn light" style="padding:8px" data-remove="${items.length-1-i}">Delete</button>`;showActivityPhotos(n,g.photos||[]);n.querySelector("button").onclick=()=>{if(confirm("Delete this gym session?")){state.gymLogs.splice(items.length-1-i,1);persist();renderGym()}};el.appendChild(n)})}
+document.getElementById("saveGym").onclick=async()=>{const date=document.getElementById("gymDate").value,today=localToday();if(!date){toast("Choose a gym date");return}state.gymLogs=state.gymLogs||[];if(state.gymLogs.filter(x=>x.date===today).length>=2){toast("Maximum 2 gym entries per day");return}let photos;try{photos=await selectedActivityPhotos("gymPhotos")}catch(err){toast(err.message||"Could not load photos");return}state.gymLogs.push({date:today,type:document.getElementById("gymType").value,duration:document.getElementById("gymDuration").value,effort:document.getElementById("gymEffort").value,notes:document.getElementById("gymNotes").value,photos});try{persist()}catch(err){state.gymLogs.pop();toast("Storage is full. Try fewer photos or export a backup.");return}renderGym();document.getElementById("gymDuration").value="";document.getElementById("gymNotes").value="";document.getElementById("gymPhotos").value="";toast("Today's gym session saved")};
+function renderTodos(){
+ const list=document.getElementById("todoList");if(!list)return;
+ state.todos=state.todos||[];
+ const done=state.todos.filter(t=>t.done).length;
+ document.getElementById("todoTotal").textContent=state.todos.length;
+ document.getElementById("todoDone").textContent=done;
+ document.getElementById("todoPending").textContent=state.todos.length-done;
+ list.innerHTML="";
+ if(!state.todos.length){list.innerHTML='<div class="card sub">No tasks yet. Add your first fitness task above or use a quick-add suggestion.</div>';return}
+ state.todos.forEach((task,index)=>{
+  const row=document.createElement("article");row.className="todo-row"+(task.done?" is-done":"");
+  const dateText=task.createdAt?`Added ${task.createdAt}`:"";
+  row.innerHTML=`<input class="todo-check" type="checkbox" aria-label="Mark task complete" ${task.done?"checked":""}><div><div class="todo-title"></div><div class="todo-meta">${dateText}${task.done?" · Completed": " · Pending"}</div></div><details class="todo-menu"><summary aria-label="Task options">⋮</summary><div class="todo-menu-options"><button type="button" data-todo-action="edit">✏️ Edit</button><button type="button" data-todo-action="delete">🗑 Delete</button></div></details>`;
+  row.querySelector(".todo-title").textContent=task.text;
+  row.querySelector(".todo-check").addEventListener("change",e=>{state.todos[index].done=e.target.checked;persist();renderTodos()});
+  row.querySelector('[data-todo-action="edit"]').addEventListener("click",()=>{const next=prompt("Edit your task",task.text);if(next===null)return;const clean=next.trim();if(!clean){toast("Task cannot be empty");return}state.todos[index].text=clean;persist();renderTodos()});
+  row.querySelector('[data-todo-action="delete"]').addEventListener("click",()=>{if(confirm("Delete this task?")){state.todos.splice(index,1);persist();renderTodos()}});
+  row.querySelector(".todo-menu summary").addEventListener("click",e=>{document.querySelectorAll(".todo-menu[open]").forEach(d=>{if(d!==row.querySelector(".todo-menu"))d.removeAttribute("open")})});
+  list.appendChild(row);
+ });
+}
+function addTodoTask(value){
+ const textValue=String(value||"").trim();if(!textValue){toast("Enter a task first");return}
+ state.todos=state.todos||[];
+ state.todos.unshift({id:"todo-"+Date.now()+"-"+Math.random().toString(16).slice(2,6),text:textValue,done:false,createdAt:localToday()});
+ document.getElementById("todoInput").value="";
+ persist();renderTodos();toast("Task added");
+}
+document.getElementById("addTodo").addEventListener("click",()=>addTodoTask(document.getElementById("todoInput").value));
+document.getElementById("todoInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addTodoTask(e.target.value)}});
+document.getElementById("todoSuggestions").addEventListener("click",e=>{const b=e.target.closest("[data-suggest]");if(b)addTodoTask(b.dataset.suggest)});
 
 const challengeCategories = [
- {name:"Running",icon:"🏃",count:8},
- {name:"Strength",icon:"💪",count:8},
- {name:"Cycling",icon:"🚴",count:8},
- {name:"Zumba",icon:"💃",count:8}
+ {name:"Running",icon:"🏃",count:6},
+ {name:"Gym",icon:"💪",count:6},
+ {name:"Cycling",icon:"🚴",count:6},
+ {name:"Zumba",icon:"💃",count:4}
 ];
 const challengeSpecs = [
  ["Running","🏃",[
-  ["1 day","First 3K day","km",3],["1 day","5K day","km",5],
-  ["3 days","Three-day 8K total","km",8],["3 days","Three-day 12K total","km",12],
-  ["5 days","Five-day 15K total","km",15],["5 days","Five-day 20K total","km",20],
-  ["7 days","Weekly 25K total","km",25],["7 days","Weekly 35K total","km",35]
+  ["All-time","5 km Run","singleKm",5],["All-time","10 km Run","singleKm",10],
+  ["All-time","10 min Fast Run","fastMinutes",10],["All-time","20 min Fast Run","fastMinutes",20],
+  ["All-time","Half Marathon (21.1 km)","singleKm",21.1],["All-time","Yo-Yo Test","yoYo",1]
  ]],
- ["Strength","💪",[
-  ["1 day","30-minute strength session","minutes",30],["1 day","45-minute strength session","minutes",45],
-  ["3 days","Two gym sessions in 3 days","sessions",2],["3 days","90 gym minutes in 3 days","minutes",90],
-  ["5 days","Three gym sessions in 5 days","sessions",3],["5 days","150 gym minutes in 5 days","minutes",150],
-  ["7 days","Four gym sessions in 7 days","sessions",4],["7 days","210 gym minutes in 7 days","minutes",210]
+ ["Gym","💪",[
+  ["All-time","25 min Gym","sessionMinutes",25],["All-time","40 min Gym","sessionMinutes",40],["All-time","1 hour Gym","sessionMinutes",60],
+  ["All-time","Cardio","typeCount",1,"Cardio"],["All-time","Body Weight Exercises","typeCount",1,"Body Weight Exercises"],["All-time","Spiderman Challenge","typeCount",1,"Spiderman Challenge"]
  ]],
  ["Cycling","🚴",[
-  ["1 day","5K ride day","km",5],["1 day","10K ride day","km",10],
-  ["3 days","Three-day 15K total","km",15],["3 days","Three-day 25K total","km",25],
-  ["5 days","Five-day 30K total","km",30],["5 days","Five-day 45K total","km",45],
-  ["7 days","Weekly 50K total","km",50],["7 days","Weekly 70K total","km",70]
+  ["All-time","15 min Cycling","sessionMinutes",15],["All-time","30 min Cycling","sessionMinutes",30],["All-time","1 hour Cycling","sessionMinutes",60],
+  ["All-time","10 km Cycling","km",10],["All-time","15 km Cycling","km",15],["All-time","25 km Cycling","km",25]
  ]],
  ["Zumba","💃",[
-  ["1 day","15-minute dance session","minutes",15],["1 day","25-minute dance session","minutes",25],
-  ["3 days","Three-day 45 dance minutes","minutes",45],["3 days","Three-day 75 dance minutes","minutes",75],
-  ["5 days","Five-day 90 dance minutes","minutes",90],["5 days","Five-day 120 dance minutes","minutes",120],
-  ["7 days","Weekly 150 dance minutes","minutes",150],["7 days","Weekly 210 dance minutes","minutes",210]
+  ["All-time","10 min Zumba","sessionMinutes",10],["All-time","20 min Zumba","sessionMinutes",20],["All-time","30 min Zumba","sessionMinutes",30],["All-time","Other","typeCount",1,"Other"]
  ]]
 ];
 const challenges=[];
-challengeSpecs.forEach(([category,icon,specs])=>{
- specs.forEach((s,i)=>{
-  const [duration,title,metric,target]=s;
-  const level=i<2?"Beginner":i<6?"Intermediate":"Advanced";
-  const unit=metric==="km"?"km":metric==="minutes"?"minutes":"sessions";
-  const days=Number(duration.split(" ")[0]);
-  const activity=category==="Running"?"Run":category==="Cycling"?"Cycling":category==="Strength"?"Gym":"Zumba";
-  const detail=days===1
-   ? `Record at least ${target} ${unit} in your ${activity} Diary today.`
-   : `Record at least ${target} ${unit} across the last ${days} calendar days in your ${activity} Diary.`;
-  challenges.push({id:`${category}-${String(i+1).padStart(3,"0")}`,number:i+1,title,category,level,detail,duration,durationDays:days,icon,metric,target});
- });
-});
+challengeSpecs.forEach(([category,icon,specs])=>specs.forEach((s,i)=>{
+ const [duration,title,metric,target,activityType]=s;
+ const level=i<2?"Beginner":i<4?"Intermediate":"Advanced";
+ const detail=`Target: ${title}. Results are calculated from all saved ${category} diary entries.`;
+ challenges.push({id:`${category}-${String(i+1).padStart(3,"0")}`,number:challenges.length+1,title,category,level,detail,duration,durationDays:0,icon,metric,target,activityType});
+}));
 let challengeFilter="All";
 function challengeRecords(category){
  if(category==="Running")return Object.entries(state.logs||{}).flatMap(([date,value])=>(Array.isArray(value)?value:[value]).filter(x=>x&&x.saved).map(x=>({...x,date})));
- if(category==="Strength")return state.gymLogs||[];
+ if(category==="Gym"||category==="Strength")return state.gymLogs||[];
  if(category==="Cycling")return state.cyclingLogs||[];
  return state.zumbaLogs||[];
 }
 function challengeWindowRecords(c){
- const today=localToday(),from=new Date(today+"T00:00:00");
- from.setDate(from.getDate()-(c.durationDays-1));
- const start=`${from.getFullYear()}-${String(from.getMonth()+1).padStart(2,"0")}-${String(from.getDate()).padStart(2,"0")}`;
- return challengeRecords(c.category).filter(x=>x.date&&x.date>=start&&x.date<=today);
+ // Use all saved activity records. Nothing is filtered by month or deleted automatically.
+ return challengeRecords(c.category);
 }
 function challengeCurrentValue(c){
- const records=challengeWindowRecords(c);
- if(c.metric==="sessions")return records.length;
- if(c.metric==="km")return records.reduce((sum,x)=>sum+Number(x.km||0),0);
- if(c.metric==="minutes")return records.reduce((sum,x)=>sum+Number(x.duration||0),0);
- return 0;
+ const r=challengeWindowRecords(c);
+ if(c.metric==="km")return r.reduce((s,x)=>s+Number(x.km||0),0);
+ if(c.metric==="singleKm")return Math.max(0,...r.map(x=>Number(x.km||0)));
+ if(c.metric==="sessionMinutes")return Math.max(0,...r.map(x=>Number(x.duration||0)));
+ if(c.metric==="minutes")return r.reduce((s,x)=>s+Number(x.duration||0),0);
+ if(c.metric==="fastMinutes")return r.filter(x=>x.runCategory==="Fast Run").reduce((s,x)=>s+Number(x.fastMinutes||0),0);
+ if(c.metric==="yoYo")return r.filter(x=>x.runCategory==="Yo-Yo Test").reduce((s,x)=>s+Number(x.yoYoCount||1),0);
+ if(c.metric==="typeCount")return r.filter(x=>x.type===c.activityType).length;
+ return r.length;
 }
 function autoCompletedChallengeIds(){
- const awarded=new Set();
- challenges.forEach(c=>{if(challengeCurrentValue(c)>=c.target)awarded.add(c.id)});
- return awarded;
+ const candidates=challenges.filter(c=>challengeCurrentValue(c)>=c.target);
+ if(!candidates.length)return new Set();
+ candidates.sort((a,b)=>challengeCurrentValue(b)/b.target-challengeCurrentValue(a)/a.target);
+ return new Set([candidates[0].id]);
 }
 function challengePoints(c){return c.level==="Beginner"?10:c.level==="Intermediate"?20:30;}
 const ACTIVITY_POINTS_PER_SAVE=10;
@@ -397,6 +442,7 @@ function activityPointBreakdown(){
 }
 
 function completedChallengeSet(){return autoCompletedChallengeIds();}
+
 function renderChallenges(){
  const completed=autoCompletedChallengeIds(),n=challenges.filter(c=>completed.has(c.id)).length,total=challenges.length;
  document.getElementById("challengeDone").textContent=n+"/"+total;
@@ -406,10 +452,13 @@ function renderChallenges(){
  const el=document.getElementById("challengeList");el.innerHTML="";
  challenges.filter(c=>challengeFilter==="All"||c.category===challengeFilter||c.level===challengeFilter).forEach(c=>{
   const done=completed.has(c.id),node=document.createElement("article");node.className="day"+(done?" done":"");
-  const value=challengeCurrentValue(c),unit=c.metric==="km"?"km":c.metric==="minutes"?"min":"sessions";
-  const progress=`Progress: ${Number(value.toFixed(1))} / ${c.target} ${unit}`;
-  const status=done?'<span class="tag easy">Auto-completed</span>':'<span class="tag">In progress</span>';
-  node.innerHTML=`<div class="daynum">${String(c.number).padStart(2,"0")}</div><div><div class="daytitle">${c.icon} ${c.title} ${status} <span class="tag ${c.level.toLowerCase()}">${c.level}</span></div><div class="daynote">${c.detail}<br><b>${c.category} · ${c.duration} · ${challengePoints(c)} points</b><br>${progress}</div></div><div class="km">${done?"✓":"…"}</div>`;
+  const unit=c.metric==="km"?"km":c.metric==="minutes"||c.metric==="fastMinutes"?"min":"times";
+  // Only the one globally selected challenge is shown as completed.
+  // Every other challenge remains untouched in the challenge display.
+  const used=done?Number(c.target):0,percent=done?100:0;
+  const progress=done?`Completed: ${used} / ${c.target} ${unit} · 100%`:"Untouched";
+  const status=done?'<span class="tag easy">Completed</span>':'<span class="tag">Untouched</span>';
+  node.innerHTML=`<div class="daynum">${String(c.number).padStart(2,"0")}</div><div><div class="daytitle">${c.icon} ${c.title} ${status} <span class="tag ${c.level.toLowerCase()}">${c.level}</span></div><div class="daynote">${c.detail}<br><b>${c.category} · All records · ${challengePoints(c)} points</b><br>${progress}</div></div><div class="km">${done?"✓":"—"}</div>`;
   el.appendChild(node);
  });
 }
@@ -451,17 +500,18 @@ function renderActivityLogs(kind){
   const actualIndex=items.length-1-revIndex,node=document.createElement("article");node.className="day";
   const summary=kind==="cycling"?`${item.type} · ${item.km||"—"} km · ${item.duration||"—"} min`:`${item.type} · ${item.duration||"—"} min`;
   node.innerHTML=`<div class="daynum">${kind==="cycling"?"🚴":"💃"}</div><div><div class="daytitle">${summary}</div><div class="daynote">${[item.date,item.effort,item.notes].filter(Boolean).join(" · ")}</div></div><button class="btn light" style="padding:8px">Delete</button>`;
-  node.querySelector("button").onclick=()=>{if(confirm("Delete this session?")){items.splice(actualIndex,1);persist();renderActivityLogs(kind)}};
+  showActivityPhotos(node,item.photos||[]);node.querySelector("button").onclick=()=>{if(confirm("Delete this session?")){items.splice(actualIndex,1);persist();renderActivityLogs(kind)}};
   el.appendChild(node);
  });
 }
 ["cycling","zumba"].forEach(kind=>{
- const dateEl=document.getElementById(kind+"Date");dateEl.value=localToday();dateEl.max=localToday();
- document.getElementById(kind==="cycling"?"saveCycling":"saveZumba").onclick=()=>{
-  const date=dateEl.value;if(date!==localToday()){toast("Please choose today's date");dateEl.value=localToday();return}
+ const dateEl=document.getElementById(kind+"Date");dateEl.value=localToday();
+ document.getElementById(kind==="cycling"?"saveCycling":"saveZumba").onclick=async()=>{
+  const date=dateEl.value;if(!date){toast("Choose an activity date");return}
   const item=kind==="cycling"?{date,type:document.getElementById("cyclingType").value,km:document.getElementById("cyclingKm").value,duration:document.getElementById("cyclingDuration").value,effort:document.getElementById("cyclingEffort").value,notes:document.getElementById("cyclingNotes").value}:{date,type:document.getElementById("zumbaType").value,duration:document.getElementById("zumbaDuration").value,effort:document.getElementById("zumbaEffort").value,notes:document.getElementById("zumbaNotes").value};
   if(!(Number(item.duration)>0)|| (kind==="cycling"&&!(Number(item.km)>0))){toast(kind==="cycling"?"Enter distance and duration":"Enter session duration");return}
-  state[kind+"Logs"]=state[kind+"Logs"]||[];if(state[kind+"Logs"].filter(x=>x.date===date).length>=2){toast("Maximum 2 "+kind+" entries per day");return}state[kind+"Logs"].push(item);persist();renderActivityLogs(kind);
+  try{item.photos=await selectedActivityPhotos(kind+"Photos")}catch(err){toast(err.message||"Could not load photos");return}
+  state[kind+"Logs"]=state[kind+"Logs"]||[];if(state[kind+"Logs"].filter(x=>x.date===date).length>=2){toast("Maximum 2 "+kind+" entries per day");return}state[kind+"Logs"].push(item);try{persist()}catch(err){state[kind+"Logs"].pop();toast("Storage is full. Try fewer photos or export a backup.");return}renderActivityLogs(kind);document.getElementById(kind+"Photos").value="";
   ["cyclingKm","cyclingDuration","cyclingNotes","zumbaDuration","zumbaNotes"].forEach(id=>{const x=document.getElementById(id);if(x)x.value=""});
   toast(kind==="cycling"?"Cycling session saved":"Zumba session saved");
  };
@@ -537,7 +587,7 @@ document.getElementById("saveMoment").onclick=()=>{
  const title=document.getElementById("momentTitle").value.trim(),date=document.getElementById("momentDate").value;
  if(!pendingMomentPhoto){toast("Please add an event photo first");return}
  if(!title){toast("Please enter an event title");return}
- state.moments=state.moments||[];
+ state.moments=state.moments||[];state.todos=state.todos||[];
  state.moments.push({id:"moment-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),category:document.getElementById("momentCategory").value,title,date,caption:document.getElementById("momentCaption").value.trim(),photo:pendingMomentPhoto});
  try{
   persist();renderMoments();renderProfile();
@@ -546,12 +596,28 @@ document.getElementById("saveMoment").onclick=()=>{
   pendingMomentPhoto="";toast("Event moment saved");
  }catch(err){state.moments.pop();toast("Device storage is full. Export a backup or remove older photos.");}
 };
+let reportMode="week";
+document.getElementById("reportFilters").onclick=e=>{const b=e.target.closest("[data-report]");if(!b)return;reportMode=b.dataset.report;document.querySelectorAll("[data-report]").forEach(x=>x.classList.toggle("active",x===b));renderReports()};
+function reportMinutes(value){if(!value)return 0;const a=String(value).trim().split(":").map(Number);if(a.some(x=>!Number.isFinite(x)))return 0;if(a.length===3)return a[0]*60+a[1]+a[2]/60;if(a.length===2)return a[0]+a[1]/60;return Number(value)||0}
+function renderReports(){
+ const today=localToday(),start=new Date(today+"T12:00:00");let from,to,label;
+ if(reportMode==="week"){from=new Date(start);from.setDate(from.getDate()-6);to=today;label="LAST 7 DAYS"}
+ else{from=new Date(start.getFullYear(),start.getMonth(),1,12);to=today;label=start.toLocaleDateString(undefined,{month:"long",year:"numeric"}).toUpperCase()}
+ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;const min=iso(from);
+ const all=[];Object.entries(state.logs||{}).forEach(([date,v])=>(Array.isArray(v)?v:[v]).forEach(x=>{if(x&&x.saved)all.push({kind:"Running",date,km:Number(x.km)||0,minutes:reportMinutes(x.time),photos:x.photos||[]})}));
+ (state.gymLogs||[]).forEach(x=>all.push({kind:"Gym",date:x.date,km:0,minutes:Number(x.duration)||0,photos:x.photos||[]}));
+ (state.cyclingLogs||[]).forEach(x=>all.push({kind:"Cycling",date:x.date,km:Number(x.km)||0,minutes:Number(x.duration)||0,photos:x.photos||[]}));
+ (state.zumbaLogs||[]).forEach(x=>all.push({kind:"Zumba",date:x.date,km:0,minutes:Number(x.duration)||0,photos:x.photos||[]}));
+ const rows=all.filter(x=>x.date>=min&&x.date<=to),count=rows.length,days=new Set(rows.map(x=>x.date)).size,totalMin=rows.reduce((a,x)=>a+x.minutes,0),runKm=rows.filter(x=>x.kind==="Running").reduce((a,x)=>a+x.km,0),cycleKm=rows.filter(x=>x.kind==="Cycling").reduce((a,x)=>a+x.km,0),photos=rows.reduce((a,x)=>a+x.photos.length,0);
+ document.getElementById("reportPeriodLabel").textContent=label;document.getElementById("reportSessions").textContent=count;document.getElementById("reportActiveDays").textContent=days;document.getElementById("reportMinutes").textContent=Math.round(totalMin);document.getElementById("reportRunKm").textContent=runKm.toFixed(1);document.getElementById("reportCycleKm").textContent=cycleKm.toFixed(1);document.getElementById("reportPhotos").textContent=photos;
+ const el=document.getElementById("reportBreakdown");el.innerHTML="";["Running","Gym","Cycling","Zumba"].forEach((kind,i)=>{const r=rows.filter(x=>x.kind===kind),km=r.reduce((a,x)=>a+x.km,0),mins=r.reduce((a,x)=>a+x.minutes,0),icons=["🏃","💪","🚴","💃"];const n=document.createElement("article");n.className="day";n.innerHTML=`<div class="daynum">${icons[i]}</div><div><div class="daytitle">${kind}</div><div class="daynote">${r.length} sessions · ${Math.round(mins)} minutes${kind==="Running"||kind==="Cycling"?` · ${km.toFixed(1)} km`:""}</div></div>`;el.appendChild(n)});
+}
 document.getElementById("backupBtn").onclick=()=>exportData();
 function exportData(){let blob=new Blob([JSON.stringify({app:"Fit Miles & Muscle",version:7,progress:state},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fit-miles-muscle-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Backup exported")}
 document.getElementById("restoreBtn").onclick=()=>document.getElementById("restoreFile").click();
-document.getElementById("restoreFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),s=d.progress||d;if(!s.logs||typeof s.logs!=="object")throw Error();state={...fresh(),...s};if(state.challengeSetVersion!==3){state.challengeDone=[];state.challengeSetVersion=3;}state.profile=state.profile||{name:"",memberId:makeMemberId()};if(!state.profile.memberId)state.profile.memberId=makeMemberId();state.moments=state.moments||[];state.moments.forEach(m=>{const map={"Marathon":"Running events","Half Marathon":"Running events","Gym Event":"Gym events","Zumba Class":"Zumba events","Cycling Event":"Cycling events"};if(map[m.category])m.category=map[m.category];else if(!["Running events","Gym events","Cycling events","Zumba events","Others"].includes(m.category))m.category="Others";});persist();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderProfile();fillLog();toast("Backup imported")}catch(err){alert("That backup file could not be read.")}e.target.value=""};
+document.getElementById("restoreFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),s=d.progress||d;if(!s.logs||typeof s.logs!=="object")throw Error();state={...fresh(),...s};if(state.challengeSetVersion!==3){state.challengeDone=[];state.challengeSetVersion=3;}state.profile=state.profile||{name:"",memberId:makeMemberId()};if(!state.profile.memberId)state.profile.memberId=makeMemberId();state.moments=state.moments||[];state.todos=state.todos||[];state.moments.forEach(m=>{const map={"Marathon":"Running events","Half Marathon":"Running events","Gym Event":"Gym events","Zumba Class":"Zumba events","Cycling Event":"Cycling events"};if(map[m.category])m.category=map[m.category];else if(!["Running events","Gym events","Cycling events","Zumba events","Others"].includes(m.category))m.category="Others";});persist();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderTodos();renderProfile();fillLog();toast("Backup imported")}catch(err){alert("That backup file could not be read.")}e.target.value=""};
 document.getElementById("saveReminder").onclick=async()=>{state.reminderTime=document.getElementById("reminderTime").value||"05:30";state.reminder=document.getElementById("reminderEnabled").value;if(state.reminder==="on"){if(!("Notification"in window)){state.reminder="off";document.getElementById("reminderEnabled").value="off";document.getElementById("reminderStatus").textContent="Notifications are not supported in this browser. Use your phone's Clock app for a reliable reminder."}else{let p=await Notification.requestPermission();if(p!=="granted"){state.reminder="off";document.getElementById("reminderEnabled").value="off";document.getElementById("reminderStatus").textContent="Notification permission was not granted. You can set a reminder in your phone's Clock app."}else{document.getElementById("reminderStatus").textContent="Notification permission granted. This standalone page cannot reliably run a scheduled reminder while closed; use your phone's Clock app for a dependable daily alarm."}}}else document.getElementById("reminderStatus").textContent="In-app reminder is off. For dependable reminders, use your phone's Clock app.";persist();toast("Reminder preference saved")};
-document.getElementById("resetBtn").onclick=()=>{if(confirm("Reset all running, gym, cycling, Zumba logs, challenges and preferences? Export a backup first if you want to keep them.")){const keepProfile=state.profile,keepMoments=state.moments;state=fresh();state.profile=keepProfile;state.moments=keepMoments;persist();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderProfile();fillLog();// GPS run tracker: browser geolocation, elapsed time, distance and average pace.
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Reset all running, gym, cycling, Zumba logs, challenges and preferences? Export a backup first if you want to keep them.")){const keepProfile=state.profile,keepMoments=state.moments,keepTodos=state.todos||[];state=fresh();state.profile=keepProfile;state.moments=keepMoments;state.todos=keepTodos;persist();renderTodos();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderProfile();fillLog();// GPS run tracker: browser geolocation, elapsed time, distance and average pace.
 let gpsWatch=null,gpsStartedAt=0,gpsElapsed=0,gpsTimer=null,gpsMeters=0,gpsPoints=[],gpsLast=null,gpsActive=false;
 const gpsFmt=t=>{let s=Math.floor(t),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return h?`${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`:`${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`};
 function gpsRefresh(){let sec=gpsElapsed+(gpsActive?(Date.now()-gpsStartedAt)/1000:0);document.getElementById("gpsDistance").textContent=(gpsMeters/1000).toFixed(2);document.getElementById("gpsTime").textContent=gpsFmt(sec);document.getElementById("gpsPace").textContent=gpsMeters>20&&sec>0?gpsFmt(sec/(gpsMeters/1000)):'—';document.getElementById("gpsSave").disabled=gpsActive||gpsMeters<20;}
@@ -573,7 +639,7 @@ document.getElementById("gpsStop").onclick=()=>{if(!gpsActive)return;gpsElapsed+
 document.getElementById("gpsSave").onclick=()=>{if(gpsActive||gpsMeters<20)return;let today=localToday(),km=(gpsMeters/1000).toFixed(2),time=gpsFmt(gpsElapsed),existing=state.logs[today];if(existing?.saved&&!confirm("A run is already saved for today. Replace it with this GPS run?"))return;state.logs[today]={km,time,effort:"GPS tracked",date:today,notes:"Recorded with in-app GPS tracker",saved:true};persist();toast("GPS run saved to Run Diary");showPage("log")};
 document.getElementById("gpsReset").onclick=()=>{if(gpsActive){toast("Stop the run before resetting");return}gpsMeters=0;gpsElapsed=0;gpsPoints=[];gpsLast=null;gpsRefresh();gpsDraw();document.getElementById("gpsStatus").textContent="Ready to run";document.getElementById("gpsHint").textContent="Allow location access and keep this page open while tracking."};
 document.getElementById("reminderTime").value=state.reminderTime;document.getElementById("reminderEnabled").value=state.reminder;document.getElementById("runDate").value=localToday();
-gpsRefresh();gpsDraw();renderDashboard();renderSavedLogs();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderHomeExercises();renderChallenges();renderAchievements();renderProfile();renderMoments();fillLog();
+gpsRefresh();gpsDraw();renderDashboard();renderSavedLogs();renderReports();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderTodos();renderChallenges();renderAchievements();renderProfile();renderMoments();fillLog();
 </script>
 
 <script>
