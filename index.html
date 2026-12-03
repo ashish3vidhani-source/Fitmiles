@@ -76,6 +76,38 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 
 
 .activity-photos{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.activity-photos img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+
+/* Saved activity sessions: polished memory-card treatment */
+.session-memory-card{position:relative;overflow:visible;align-items:center;gap:12px;padding:15px;margin:10px 0;border:1px solid #dce7dc;border-radius:20px;background:linear-gradient(135deg,#ffffff 0%,#f7fbf7 58%,#eef6ef 100%);box-shadow:0 5px 16px rgba(20,45,32,.07);transition:transform .18s ease,box-shadow .18s ease}
+.session-memory-card:before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:4px;border-radius:0 6px 6px 0;background:linear-gradient(180deg,#b9e65a,#1c5940)}
+.session-memory-card .daynum{width:48px;height:48px;min-width:48px;border-radius:16px;background:linear-gradient(145deg,#e7f5c5,#d7ebaa);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);font-size:23px;display:grid;place-items:center}
+.session-memory-card .daytitle{font-size:14px;font-weight:900;line-height:1.35;color:#172a20}
+.session-memory-card .daynote{font-size:11px;line-height:1.55;color:#68766d;margin-top:5px;overflow-wrap:anywhere}
+.session-memory-card .todo-menu summary{width:34px;height:34px;border:1px solid #dce5dd;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:20px;font-weight:900;box-shadow:0 2px 7px rgba(20,45,32,.06)}
+.session-memory-card .todo-menu-options{right:0;left:auto;z-index:5}
+.session-memory-card .activity-photos,.session-memory-card .photo-strip{margin-top:10px}
+@media(hover:hover){.session-memory-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(20,45,32,.11)}}
+
+
+/* Clear, glanceable session cards across every activity diary */
+.session-memory-card{grid-template-columns:52px minmax(0,1fr) auto;align-items:start;padding:15px 14px 14px;gap:11px;border-radius:21px;background:linear-gradient(145deg,#fff 0%,#fbfdfb 62%,#f0f7ef 100%);border-color:#dfe9df;box-shadow:0 7px 20px rgba(18,43,29,.07)}
+.session-memory-card .daynum{width:50px;height:50px;min-width:50px;border-radius:17px;font-size:25px;background:linear-gradient(145deg,#e8f6c9,#d8edb0)}
+.session-memory-card .session-main{min-width:0;display:block}
+.session-memory-card .session-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:1px 0 8px}
+.session-memory-card .daytitle{font-size:14px;font-weight:900;line-height:1.3}
+.session-memory-card .session-date{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:99px;background:#edf3ed;color:#506056;font-size:10px;font-weight:800}
+.session-memory-card .session-metrics{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.session-memory-card .metric-pill{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid #e4ece3;border-radius:11px;background:#fff;font-size:11px;color:#526158;font-weight:750}
+.session-memory-card .metric-pill strong{font-size:12px;color:#1c3426}
+.session-memory-card .daynote{font-size:11px;line-height:1.55;color:#6b786f;margin-top:4px;overflow-wrap:anywhere}
+.session-memory-card .session-notes{padding:8px 10px;margin-top:8px;background:#f5f8f3;border-radius:10px;color:#66736a;font-size:11px;line-height:1.5}
+.session-memory-card .session-menu{align-self:start}
+.session-memory-card .session-menu summary{width:35px;height:35px;border:1px solid #dce5dd;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:20px;font-weight:900;box-shadow:0 2px 7px rgba(20,45,32,.06);list-style:none;cursor:pointer}
+.session-memory-card .session-menu summary::-webkit-details-marker{display:none}
+.session-memory-card .session-menu-options{right:0;left:auto;z-index:5}
+.session-memory-card .activity-photos{grid-column:2/4;margin-top:8px}
+@media(max-width:420px){.session-memory-card{grid-template-columns:44px minmax(0,1fr) 32px;padding:13px 11px;gap:9px}.session-memory-card .daynum{width:42px;height:42px;min-width:42px;font-size:22px;border-radius:14px}.session-memory-card .metric-pill{padding:6px 7px;font-size:10px}.session-memory-card .activity-photos{grid-column:1/4}}
+
 </style>
 </head>
 <body>
@@ -91,7 +123,7 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 <main>
 <section class="page active" id="page-home">
  <div class="stats"><div class="stat"><div class="num" id="runCount">0</div><div class="lbl">RUN SESSIONS</div></div><div class="stat"><div class="num" id="gymCount">0</div><div class="lbl">GYM SESSIONS</div></div><div class="stat"><div class="num" id="cyclingCount">0</div><div class="lbl">CYCLING</div></div><div class="stat"><div class="num" id="zumbaCount">0</div><div class="lbl">ZUMBA</div></div></div><div class="card"><div class="section-head"><div><h2 id="challengeHomeCount">0/22 challenges completed</h2><div class="sub">22 challenges across Running, Gym, Cycling and Zumba.</div></div></div><div class="track"><div class="fill" id="homeChallengeFill"></div></div></div>
- <section class="section"><div class="section-head"><div><h2>Your fitness journey</h2><div class="sub">Run, lift and build consistency—one session at a time.</div></div></div><div class="card"><div class="tip">🏃 Record your distance, time and effort in Run Diary.</div><div class="tip">💪 Track your workouts and exercises in Gym Diary.</div><div class="tip">🚴 Record cycling rides and 💃 Zumba sessions in their own diaries.</div><div class="tip">🏆 Choose from 22 fitness challenges across running, gym, cycling and Zumba.</div><div class="tip">👤 Get your own unique Member ID in Member Profile.</div><div class="tip">📸 Attach multiple photos to each activity and save race memories in Events & Moments.</div><div class="tip">🏅 Earn 10, 20 or 30 points per challenge and see your total in Achievements.</div><div class="tip">✓ Keep your progress backed up from Settings.</div></div></section>
+ <section class="section"><div class="section-head"><div><h2>Your fitness journey</h2><div class="sub">Run, lift and build consistency—one session at a time.</div></div></div><div class="card"><div class="tip">🏃 Record your distance, time and effort in Run Diary.</div><div class="tip">💪 Track your workouts and exercises in Gym Diary.</div><div class="tip">🚴 Record cycling rides and 💃 Zumba sessions in their own diaries.</div><div class="tip">🏆 Choose from 22 fitness challenges across running, gym, cycling and Zumba.</div><div class="tip">👤 Get your own unique Member ID in Member Profile.</div><div class="tip">📸 Attach multiple photos to each activity and save race memories in Events & Moments.</div><div class="tip">🏅 Earn 10 points for every saved activity and see your total in Achievements.</div><div class="tip">✓ Keep your progress backed up from Settings.</div></div></section>
  <section class="section"><div class="section-head"><div><h2>Training reminders</h2></div></div><div class="card"><div class="tip">✓ Warm up for 5–10 minutes before exercise.</div><div class="tip">✓ Balance hard sessions with easy days and recovery.</div><div class="tip">✓ Increase running distance and workout loads gradually.</div><div class="tip">⚠ Stop if pain changes your movement. Seek urgent help for chest pain, fainting or severe unusual breathlessness.</div></div></section>
 </section>
 <section class="page" id="page-tracker">
@@ -195,12 +227,12 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  <p class="smallprint">Scale reps and distance to your current ability. Rest when needed; stop if you feel pain, dizziness or unusual breathlessness. Progress is calculated from all saved entries. Entries are never automatically deleted. These are optional challenges, not a substitute for a balanced training plan.</p>
 </section>
 <section class="page" id="page-achievements">
- <div class="section-head"><div><h2>Your achievements</h2><div class="sub">Earn 10 points for every saved activity, plus points for automatically completed challenges.</div></div></div>
- <div class="result"><div class="sub" style="color:#d1ddd4">TOTAL FITNESS POINTS</div><div class="big" id="achievementPoints">0 pts</div><p id="achievementSummary">Complete challenges to earn points across all four activities.</p></div>
+ <div class="section-head"><div><h2>Your achievements</h2><div class="sub">Earn 10 points for every saved activity. Challenges are tracked separately.</div></div></div>
+ <div class="result"><div class="sub" style="color:#d1ddd4">TOTAL FITNESS POINTS</div><div class="big" id="achievementPoints">0 pts</div><p id="achievementSummary">Save activities to earn points across all four activities.</p></div>
  <div class="stats"><div class="stat"><div class="num" id="achievementCount">0/22</div><div class="lbl">CHALLENGES UNLOCKED</div></div><div class="stat"><div class="num" id="achievementNext">10</div><div class="lbl">NEXT CHALLENGE POINTS</div></div><div class="stat"><div class="num" id="achievementLevel">Starter</div><div class="lbl">YOUR LEVEL</div></div></div>
- <section class="section"><div class="section-head"><div><h2>Points by activity</h2><div class="sub">Each saved activity earns 10 points. Challenge points are added separately.</div></div></div><div class="days" id="achievementCategories"></div></section>
- <section class="section"><div class="section-head"><div><h2>Unlocked achievements</h2><div class="sub">Your completed challenges and points earned.</div></div></div><div class="days" id="achievementList"></div></section>
- <p class="smallprint">Activity points: 10 for each saved Run, Gym, Cycling or Zumba diary entry. Challenge points are additional: Beginner = 10, Intermediate = 20, Advanced = 30. Editing the same run entry does not award points again; deleting an activity removes its activity points.</p>
+ <section class="section"><div class="section-head"><div><h2>Points by activity</h2><div class="sub">Each saved activity earns 10 points. Challenges do not award points.</div></div></div><div class="days" id="achievementCategories"></div></section>
+ <section class="section"><div class="section-head"><div><h2>Unlocked achievements</h2><div class="sub">Your manually completed challenges and repeat completion counts.</div></div></div><div class="days" id="achievementList"></div></section>
+ <p class="smallprint">Activity points: 10 for each saved Run, Gym, Cycling or Zumba diary entry. Challenges are manually marked complete and do not award points. Editing an entry does not award points again; deleting an activity removes its activity points.</p>
 </section>
 <section class="page" id="page-profile">
  <div class="section-head"><div><h2>Member profile</h2><div class="sub">Your identity and fitness journey in FIT MILES & MUSCLE.</div></div></div>
@@ -271,12 +303,13 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 <div class="toast" id="toast"></div>
 <script>
 const KEY="fit_miles_muscle_road21k_v2";
-function fresh(){return {logs:{},gymLogs:[],cyclingLogs:[],zumbaLogs:[],challengeDone:[],challengeSetVersion:3,profile:{name:"",memberId:""},moments:[],todos:[],reminderTime:"05:30",reminder:"off"}}
+function fresh(){return {logs:{},gymLogs:[],cyclingLogs:[],zumbaLogs:[],challengeDone:[],challengeCompletions:{},challengeSetVersion:4,profile:{name:"",memberId:""},moments:[],todos:[],reminderTime:"05:30",reminder:"off"}}
 function load(){try{return {...fresh(),...(JSON.parse(localStorage.getItem(KEY))||{})}}catch(e){return fresh()}}
 let state=load();
 Object.keys(state.logs||{}).forEach(date=>{const value=state.logs[date];if(value&&!Array.isArray(value))state.logs[date]=[value]});
 // One-time migration: clear old manually marked challenge IDs; only diary-verified awards count now.
-if(state.challengeSetVersion!==3){state.challengeDone=[];state.challengeSetVersion=3;}
+if(state.challengeSetVersion!==4){state.challengeDone=[];state.challengeCompletions=state.challengeCompletions||{};state.challengeSetVersion=4;}
+state.challengeCompletions=state.challengeCompletions||{};
 state.profile=state.profile||{name:"",memberId:""};
 state.moments=state.moments||[];state.todos=state.todos||[];
 const momentCategoryMap={"Marathon":"Running events","Half Marathon":"Running events","Gym Event":"Gym events","Zumba Class":"Zumba events","Cycling Event":"Cycling events"};
@@ -295,7 +328,7 @@ function renderDashboard(){
  document.getElementById("gymCount").textContent=(state.gymLogs||[]).length;
  document.getElementById("cyclingCount").textContent=(state.cyclingLogs||[]).length;
  document.getElementById("zumbaCount").textContent=(state.zumbaLogs||[]).length;
- const done=challenges.filter(c=>autoCompletedChallengeIds().has(c.id)).length;
+ const done=challenges.filter(c=>(Number(state.challengeCompletions?.[c.id])||0)>0).length;
  document.getElementById("challengeHomeCount").textContent=done+"/"+challenges.length+" challenges completed";
  document.getElementById("homeChallengeFill").style.width=(done/challenges.length*100)+"%";
 }
@@ -305,8 +338,8 @@ function renderSavedLogs(){
  entries.sort((a,b)=>b.date.localeCompare(a.date));
  if(!entries.length){el.innerHTML='<div class="card sub">No saved running sessions yet. Save your first run above.</div>';return}
  entries.forEach(item=>{
-  const {date,data}=item;let node=document.createElement("div");node.className="day";
-  node.innerHTML=`<div class="daynum">🏃</div><div><div class="daytitle">Running · ${date} · ${data.km||"—"} km</div><div class="daynote">${[data.time,data.effort,data.notes].filter(Boolean).join(" · ")}</div></div><details class="todo-menu"><summary aria-label="Running session options">⋮</summary><div class="todo-menu-options"><button type="button" data-run-action="edit">✏️ Edit</button><button type="button" data-run-action="delete">🗑 Delete</button></div></details>`;
+  const {date,data}=item;let node=document.createElement("div");node.className="day session-memory-card";
+  node.innerHTML=`<div class="daynum">🏃</div><div class="session-main"><div class="session-title-row"><div class="daytitle">Running session</div><span class="session-date">📅 ${date}</span></div><div class="session-metrics"><span class="metric-pill">📏 Distance <strong>${data.km||"—"} km</strong></span><span class="metric-pill">⏱ Time <strong>${data.time||"—"}</strong></span>${data.effort?`<span class="metric-pill">⚡ ${data.effort}</span>`:""}</div>${data.notes?`<div class="session-notes">📝 ${data.notes}</div>`:""}</div><details class="todo-menu session-menu"><summary aria-label="Running session options">⋮</summary><div class="todo-menu-options"><button type="button" data-run-action="edit">✏️ Edit</button><button type="button" data-run-action="delete">🗑 Delete</button></div></details>`;
   showActivityPhotos(node,data.photos||[]);node.querySelector('[data-run-action="edit"]').onclick=()=>{editingRunIndex=item.index;document.querySelector('[data-page="log"]').click();document.getElementById("logDay").value=date;fillLog();window.scrollTo({top:0,behavior:"smooth"})};
   node.querySelector('[data-run-action="delete"]').onclick=()=>{if(confirm("Delete this running session?")){const runs=state.logs[date]||[];if(Array.isArray(runs)){runs.splice(item.index,1);if(!runs.length)delete state.logs[date];else state.logs[date]=runs}else delete state.logs[date];if(editingRunIndex===item.index)editingRunIndex=-1;persist();toast("Running session deleted")}};
   el.appendChild(node);
@@ -334,7 +367,7 @@ document.getElementById("saveLog").onclick=async()=>{
  if(editingRunIndex>=0&&editingRunIndex<dayRuns.length)dayRuns[editingRunIndex]=entry;else dayRuns.push(entry);
  state.logs[d]=dayRuns;editingRunIndex=-1;try{persist()}catch(err){toast("Storage is full. Remove some photos or export a backup.");return}document.getElementById("runPhotos").value="";fillLog();toast("Today's run saved")
 };
-function renderGym(){const el=document.getElementById("gymSessions");if(!el)return;el.innerHTML="";const items=state.gymLogs||[];if(!items.length){el.innerHTML='<div class="card sub">No gym sessions yet. Save your first workout above.</div>';return}items.slice().reverse().forEach((g,i)=>{const n=document.createElement("article");n.className="day";n.innerHTML=`<div class="daynum">💪</div><div><div class="daytitle">${g.type} · ${g.duration||"—"} min</div><div class="daynote">${[g.date,g.effort,g.notes].filter(Boolean).join(" · ")}</div></div><button class="btn light" style="padding:8px" data-remove="${items.length-1-i}">Delete</button>`;showActivityPhotos(n,g.photos||[]);n.querySelector("button").onclick=()=>{if(confirm("Delete this gym session?")){state.gymLogs.splice(items.length-1-i,1);persist();renderGym()}};el.appendChild(n)})}
+function renderGym(){const el=document.getElementById("gymSessions");if(!el)return;el.innerHTML="";const items=state.gymLogs||[];if(!items.length){el.innerHTML='<div class="card sub">No gym sessions yet. Save your first workout above.</div>';return}items.slice().reverse().forEach((g,i)=>{const n=document.createElement("article");n.className="day session-memory-card";n.innerHTML=`<div class="daynum">💪</div><div class="session-main"><div class="session-title-row"><div class="daytitle">${g.type||"Gym workout"}</div><span class="session-date">📅 ${g.date||"Date not set"}</span></div><div class="session-metrics"><span class="metric-pill">⏱ Duration <strong>${g.duration||"—"} min</strong></span>${g.effort?`<span class="metric-pill">⚡ ${g.effort}</span>`:""}</div>${g.notes?`<div class="session-notes">📝 ${g.notes}</div>`:""}</div><details class="todo-menu session-menu"><summary aria-label="Gym session options">⋮</summary><div class="todo-menu-options"><button type="button" data-remove="${items.length-1-i}">🗑 Delete</button></div></details>`;showActivityPhotos(n,g.photos||[]);n.querySelector("[data-remove]").onclick=()=>{if(confirm("Delete this gym session?")){state.gymLogs.splice(items.length-1-i,1);persist();renderGym()}};el.appendChild(n)})}
 document.getElementById("saveGym").onclick=async()=>{const date=document.getElementById("gymDate").value,today=localToday();if(!date){toast("Choose a gym date");return}state.gymLogs=state.gymLogs||[];if(state.gymLogs.filter(x=>x.date===today).length>=2){toast("Maximum 2 gym entries per day");return}let photos;try{photos=await selectedActivityPhotos("gymPhotos")}catch(err){toast(err.message||"Could not load photos");return}state.gymLogs.push({date:today,type:document.getElementById("gymType").value,duration:document.getElementById("gymDuration").value,effort:document.getElementById("gymEffort").value,notes:document.getElementById("gymNotes").value,photos});try{persist()}catch(err){state.gymLogs.pop();toast("Storage is full. Try fewer photos or export a backup.");return}renderGym();document.getElementById("gymDuration").value="";document.getElementById("gymNotes").value="";document.getElementById("gymPhotos").value="";toast("Today's gym session saved")};
 function renderTodos(){
  const list=document.getElementById("todoList");if(!list)return;
@@ -421,18 +454,13 @@ function challengeCurrentValue(c){
  if(c.metric==="typeCount")return r.filter(x=>x.type===c.activityType).length;
  return r.length;
 }
-function autoCompletedChallengeIds(){
- const candidates=challenges.filter(c=>challengeCurrentValue(c)>=c.target);
- if(!candidates.length)return new Set();
- candidates.sort((a,b)=>challengeCurrentValue(b)/b.target-challengeCurrentValue(a)/a.target);
- return new Set([candidates[0].id]);
-}
-function challengePoints(c){return c.level==="Beginner"?10:c.level==="Intermediate"?20:30;}
+function manualCompletedChallengeIds(){return new Set(challenges.filter(c=>(Number(state.challengeCompletions?.[c.id])||0)>0).map(c=>c.id));}
+function challengePoints(c){return 0;}
 const ACTIVITY_POINTS_PER_SAVE=10;
 function activityPointBreakdown(){
  const counts={
   Running:Object.values(state.logs||{}).reduce((sum,value)=>sum+(Array.isArray(value)?value.filter(x=>x&&x.saved).length:(value&&value.saved?1:0)),0),
-  Strength:(state.gymLogs||[]).length,
+  Gym:(state.gymLogs||[]).length,
   Cycling:(state.cyclingLogs||[]).length,
   Zumba:(state.zumbaLogs||[]).length
  };
@@ -441,54 +469,38 @@ function activityPointBreakdown(){
  return {counts,points,totalPoints:Object.values(points).reduce((a,b)=>a+b,0)};
 }
 
-function completedChallengeSet(){return autoCompletedChallengeIds();}
+function completedChallengeSet(){return manualCompletedChallengeIds();}
 
 function renderChallenges(){
- const completed=autoCompletedChallengeIds(),n=challenges.filter(c=>completed.has(c.id)).length,total=challenges.length;
+ const completed=manualCompletedChallengeIds(),n=completed.size,total=challenges.length;
  document.getElementById("challengeDone").textContent=n+"/"+total;
  document.getElementById("challengePercent").textContent=Math.round(n/total*100)+"%";
  document.getElementById("challengeLeft").textContent=total-n;
  document.getElementById("challengeFill").style.width=(n/total*100)+"%";
  const el=document.getElementById("challengeList");el.innerHTML="";
  challenges.filter(c=>challengeFilter==="All"||c.category===challengeFilter||c.level===challengeFilter).forEach(c=>{
-  const done=completed.has(c.id),node=document.createElement("article");node.className="day"+(done?" done":"");
-  const unit=c.metric==="km"?"km":c.metric==="minutes"||c.metric==="fastMinutes"?"min":"times";
-  // Only the one globally selected challenge is shown as completed.
-  // Every other challenge remains untouched in the challenge display.
-  const used=done?Number(c.target):0,percent=done?100:0;
-  const progress=done?`Completed: ${used} / ${c.target} ${unit} · 100%`:"Untouched";
-  const status=done?'<span class="tag easy">Completed</span>':'<span class="tag">Untouched</span>';
-  node.innerHTML=`<div class="daynum">${String(c.number).padStart(2,"0")}</div><div><div class="daytitle">${c.icon} ${c.title} ${status} <span class="tag ${c.level.toLowerCase()}">${c.level}</span></div><div class="daynote">${c.detail}<br><b>${c.category} · All records · ${challengePoints(c)} points</b><br>${progress}</div></div><div class="km">${done?"✓":"—"}</div>`;
+  const count=Number(state.challengeCompletions?.[c.id])||0,done=count>0,node=document.createElement("article");node.className="day"+(done?" done":"");
+  const status=done?'<span class="tag easy">Completed '+count+' time'+(count===1?'':'s')+'</span>':'<span class="tag">Not completed</span>';
+  node.innerHTML=`<div class="daynum">${String(c.number).padStart(2,"0")}</div><div><div class="daytitle">${c.icon} ${c.title} ${status} <span class="tag ${c.level.toLowerCase()}">${c.level}</span></div><div class="daynote">${c.detail}<br><b>${c.category} · Completed ${count} time${count===1?'':'s'}</b></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px"><button class="btn light" type="button" data-mark-challenge="${c.id}" style="padding:8px 12px">${done?'✓ Complete again':'Mark complete'}</button><details class="todo-menu"><summary aria-label="Challenge completion options">⋮</summary><div class="todo-menu-options"><button type="button" data-edit-challenge="${c.id}">✏️ Edit completion count</button><button type="button" data-undo-challenge="${c.id}" ${count===0?'disabled':''}>↩ Undo last completion</button></div></details></div></div><div class="km">${count||'—'}</div>`;
+  node.querySelector('[data-mark-challenge]').onclick=()=>{state.challengeCompletions=state.challengeCompletions||{};state.challengeCompletions[c.id]=(Number(state.challengeCompletions[c.id])||0)+1;persist();renderChallenges();toast(c.title+' marked complete')};
+  node.querySelector('[data-edit-challenge]').onclick=()=>{const raw=prompt('Correct the completion count for '+c.title+'. Enter 0 if it was marked by mistake:',String(count));if(raw===null)return;const next=Number(raw);if(!Number.isSafeInteger(next)||next<0){alert('Enter a whole number: 0 or higher.');return;}state.challengeCompletions=state.challengeCompletions||{};if(next===0)delete state.challengeCompletions[c.id];else state.challengeCompletions[c.id]=next;persist();renderChallenges();toast('Completion count updated')};
+  node.querySelector('[data-undo-challenge]').onclick=()=>{if(count<=0)return;state.challengeCompletions[c.id]=count-1;if(state.challengeCompletions[c.id]===0)delete state.challengeCompletions[c.id];persist();renderChallenges();toast('Last completion undone')};
   el.appendChild(node);
  });
 }
 function renderAchievements(){
- const completed=completedChallengeSet(),unlocked=challenges.filter(c=>completed.has(c.id));
- const challengeTotal=unlocked.reduce((sum,c)=>sum+challengePoints(c),0);
- const activity=activityPointBreakdown();
- const totalPoints=challengeTotal+activity.totalPoints;
- const next=challenges.filter(c=>!completed.has(c.id)).map(challengePoints).sort((a,b)=>a-b)[0]||"—";
- const level=totalPoints>=500?"Champion":totalPoints>=300?"Athlete":totalPoints>=150?"Rising Star":"Starter";
+ const activity=activityPointBreakdown(),totalPoints=activity.totalPoints,completed=completedChallengeSet();
  document.getElementById("achievementPoints").textContent=totalPoints.toLocaleString()+" pts";
- document.getElementById("achievementSummary").textContent=`${activity.totalPoints} activity points from ${Object.values(activity.counts).reduce((a,b)=>a+b,0)} saved sessions + ${challengeTotal} challenge points from ${unlocked.length} unlocked challenges.`;
- document.getElementById("achievementCount").textContent=unlocked.length+"/"+challenges.length;
- document.getElementById("achievementNext").textContent=next;
- document.getElementById("achievementLevel").textContent=level;
+ document.getElementById("achievementSummary").textContent=`${totalPoints} activity points from ${Object.values(activity.counts).reduce((a,b)=>a+b,0)} saved sessions. Challenges are tracked separately and do not award points.`;
+ document.getElementById("achievementCount").textContent=completed.size+"/"+challenges.length;
+ document.getElementById("achievementNext").textContent="—";
+ document.getElementById("achievementLevel").textContent=totalPoints>=500?"Champion":totalPoints>=300?"Athlete":totalPoints>=150?"Rising Star":"Starter";
  const categoryEl=document.getElementById("achievementCategories");categoryEl.innerHTML="";
- challengeCategories.forEach(cat=>{
-  const items=unlocked.filter(c=>c.category===cat.name),challengePts=items.reduce((sum,c)=>sum+challengePoints(c),0);
-  const activityPts=activity.points[cat.name]||0,activityCount=activity.counts[cat.name]||0,total=challengePts+activityPts;
-  const card=document.createElement("article");card.className="day";
-  card.innerHTML=`<div class="daynum">${cat.icon}</div><div><div class="daytitle">${cat.name}</div><div class="daynote">${items.length}/8 challenges · ${challengePts} challenge pts<br>${activityCount} saved activities · ${activityPts} activity pts</div><div class="track"><div class="fill" style="width:${items.length/8*100}%"></div></div></div><div class="km">${total} pts</div>`;
-  categoryEl.appendChild(card);
- });
+ challengeCategories.forEach(cat=>{const pts=activity.points[cat.name]||0,count=activity.counts[cat.name]||0;const card=document.createElement("article");card.className="day";card.innerHTML=`<div class="daynum">${cat.icon}</div><div><div class="daytitle">${cat.name}</div><div class="daynote">${count} saved activities · ${pts} activity pts</div></div><div class="km">${pts} pts</div>`;categoryEl.appendChild(card)});
  const list=document.getElementById("achievementList");list.innerHTML="";
- if(!unlocked.length){list.innerHTML='<div class="card sub">No achievements unlocked yet. Save an activity that meets a challenge target to earn your first points.</div>';return}
- unlocked.slice().sort((a,b)=>challengePoints(b)-challengePoints(a)||a.category.localeCompare(b.category)||a.number-b.number).forEach(c=>{
-  const card=document.createElement("article");card.className="day done";
-  card.innerHTML=`<div class="daynum">${c.icon}</div><div><div class="daytitle">${c.title}</div><div class="daynote">${c.category} · ${c.level} · ${challengePoints(c)} points</div></div><div class="km">+${challengePoints(c)}</div>`;
-  list.appendChild(card);
- });
+ const done=challenges.filter(c=>(Number(state.challengeCompletions?.[c.id])||0)>0);
+ if(!done.length){list.innerHTML='<div class="card sub">No challenges manually completed yet. Mark a challenge complete from the Challenges section.</div>';return}
+ done.forEach(c=>{const count=Number(state.challengeCompletions[c.id])||0,card=document.createElement("article");card.className="day done";card.innerHTML=`<div class="daynum">${c.icon}</div><div><div class="daytitle">${c.title}</div><div class="daynote">${c.category} · Completed ${count} time${count===1?'':'s'}</div></div><div class="km">✓ ${count}</div>`;list.appendChild(card)});
 }
 document.getElementById("challengeFilters").onclick=e=>{const b=e.target.closest("[data-cfilter]");if(!b)return;challengeFilter=b.dataset.cfilter;document.querySelectorAll("[data-cfilter]").forEach(x=>x.classList.toggle("active",x===b));renderChallenges()};
 
@@ -497,10 +509,10 @@ function renderActivityLogs(kind){
  const el=document.getElementById(kind+"Sessions");if(!el)return;el.innerHTML="";
  if(!items.length){el.innerHTML='<div class="card sub">No sessions saved yet. Add your first session above.</div>';return}
  items.slice().reverse().forEach((item,revIndex)=>{
-  const actualIndex=items.length-1-revIndex,node=document.createElement("article");node.className="day";
+  const actualIndex=items.length-1-revIndex,node=document.createElement("article");node.className="day session-memory-card";
   const summary=kind==="cycling"?`${item.type} · ${item.km||"—"} km · ${item.duration||"—"} min`:`${item.type} · ${item.duration||"—"} min`;
-  node.innerHTML=`<div class="daynum">${kind==="cycling"?"🚴":"💃"}</div><div><div class="daytitle">${summary}</div><div class="daynote">${[item.date,item.effort,item.notes].filter(Boolean).join(" · ")}</div></div><button class="btn light" style="padding:8px">Delete</button>`;
-  showActivityPhotos(node,item.photos||[]);node.querySelector("button").onclick=()=>{if(confirm("Delete this session?")){items.splice(actualIndex,1);persist();renderActivityLogs(kind)}};
+  node.innerHTML=`<div class="daynum">${kind==="cycling"?"🚴":"💃"}</div><div class="session-main"><div class="session-title-row"><div class="daytitle">${item.type|| (kind==="cycling"?"Cycling ride":"Zumba session")}</div><span class="session-date">📅 ${item.date||"Date not set"}</span></div><div class="session-metrics">${kind==="cycling"?`<span class="metric-pill">📏 Distance <strong>${item.km||"—"} km</strong></span>`:""}<span class="metric-pill">⏱ Duration <strong>${item.duration||"—"} min</strong></span>${item.effort?`<span class="metric-pill">⚡ ${item.effort}</span>`:""}</div>${item.notes?`<div class="session-notes">📝 ${item.notes}</div>`:""}</div><details class="todo-menu session-menu"><summary aria-label="Session options">⋮</summary><div class="todo-menu-options"><button type="button" data-session-delete>🗑 Delete</button></div></details>`;
+  showActivityPhotos(node,item.photos||[]);node.querySelector("[data-session-delete]").onclick=()=>{if(confirm("Delete this session?")){items.splice(actualIndex,1);persist();renderActivityLogs(kind)}};
   el.appendChild(node);
  });
 }
@@ -521,8 +533,7 @@ function renderActivityLogs(kind){
 function renderProfile(){
  const p=state.profile||{name:"",memberId:""};const done=completedChallengeSet();
  const unlocked=challenges.filter(c=>done.has(c.id));
- const challengeTotal=unlocked.reduce((sum,c)=>sum+challengePoints(c),0);
- const points=challengeTotal+activityPointBreakdown().totalPoints;
+ const points=activityPointBreakdown().totalPoints;
  const level=points>=500?"Champion":points>=300?"Athlete":points>=150?"Rising Star":"Starter";
  document.getElementById("profileDisplayName").textContent=p.name||"Fitness Member";
  document.getElementById("profileDisplayId").textContent=p.memberId;
@@ -615,7 +626,8 @@ function renderReports(){
 document.getElementById("backupBtn").onclick=()=>exportData();
 function exportData(){let blob=new Blob([JSON.stringify({app:"Fit Miles & Muscle",version:7,progress:state},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fit-miles-muscle-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Backup exported")}
 document.getElementById("restoreBtn").onclick=()=>document.getElementById("restoreFile").click();
-document.getElementById("restoreFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),s=d.progress||d;if(!s.logs||typeof s.logs!=="object")throw Error();state={...fresh(),...s};if(state.challengeSetVersion!==3){state.challengeDone=[];state.challengeSetVersion=3;}state.profile=state.profile||{name:"",memberId:makeMemberId()};if(!state.profile.memberId)state.profile.memberId=makeMemberId();state.moments=state.moments||[];state.todos=state.todos||[];state.moments.forEach(m=>{const map={"Marathon":"Running events","Half Marathon":"Running events","Gym Event":"Gym events","Zumba Class":"Zumba events","Cycling Event":"Cycling events"};if(map[m.category])m.category=map[m.category];else if(!["Running events","Gym events","Cycling events","Zumba events","Others"].includes(m.category))m.category="Others";});persist();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderTodos();renderProfile();fillLog();toast("Backup imported")}catch(err){alert("That backup file could not be read.")}e.target.value=""};
+document.getElementById("restoreFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),s=d.progress||d;if(!s.logs||typeof s.logs!=="object")throw Error();state={...fresh(),...s};if(state.challengeSetVersion!==4){state.challengeDone=[];state.challengeCompletions=state.challengeCompletions||{};state.challengeSetVersion=4;}
+state.challengeCompletions=state.challengeCompletions||{};state.profile=state.profile||{name:"",memberId:makeMemberId()};if(!state.profile.memberId)state.profile.memberId=makeMemberId();state.moments=state.moments||[];state.todos=state.todos||[];state.moments.forEach(m=>{const map={"Marathon":"Running events","Half Marathon":"Running events","Gym Event":"Gym events","Zumba Class":"Zumba events","Cycling Event":"Cycling events"};if(map[m.category])m.category=map[m.category];else if(!["Running events","Gym events","Cycling events","Zumba events","Others"].includes(m.category))m.category="Others";});persist();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderTodos();renderProfile();fillLog();toast("Backup imported")}catch(err){alert("That backup file could not be read.")}e.target.value=""};
 document.getElementById("saveReminder").onclick=async()=>{state.reminderTime=document.getElementById("reminderTime").value||"05:30";state.reminder=document.getElementById("reminderEnabled").value;if(state.reminder==="on"){if(!("Notification"in window)){state.reminder="off";document.getElementById("reminderEnabled").value="off";document.getElementById("reminderStatus").textContent="Notifications are not supported in this browser. Use your phone's Clock app for a reliable reminder."}else{let p=await Notification.requestPermission();if(p!=="granted"){state.reminder="off";document.getElementById("reminderEnabled").value="off";document.getElementById("reminderStatus").textContent="Notification permission was not granted. You can set a reminder in your phone's Clock app."}else{document.getElementById("reminderStatus").textContent="Notification permission granted. This standalone page cannot reliably run a scheduled reminder while closed; use your phone's Clock app for a dependable daily alarm."}}}else document.getElementById("reminderStatus").textContent="In-app reminder is off. For dependable reminders, use your phone's Clock app.";persist();toast("Reminder preference saved")};
 document.getElementById("resetBtn").onclick=()=>{if(confirm("Reset all running, gym, cycling, Zumba logs, challenges and preferences? Export a backup first if you want to keep them.")){const keepProfile=state.profile,keepMoments=state.moments,keepTodos=state.todos||[];state=fresh();state.profile=keepProfile;state.moments=keepMoments;state.todos=keepTodos;persist();renderTodos();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderProfile();fillLog();// GPS run tracker: browser geolocation, elapsed time, distance and average pace.
 let gpsWatch=null,gpsStartedAt=0,gpsElapsed=0,gpsTimer=null,gpsMeters=0,gpsPoints=[],gpsLast=null,gpsActive=false;
