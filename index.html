@@ -108,6 +108,8 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 .session-memory-card .activity-photos{grid-column:2/4;margin-top:8px}
 @media(max-width:420px){.session-memory-card{grid-template-columns:44px minmax(0,1fr) 32px;padding:13px 11px;gap:9px}.session-memory-card .daynum{width:42px;height:42px;min-width:42px;font-size:22px;border-radius:14px}.session-memory-card .metric-pill{padding:6px 7px;font-size:10px}.session-memory-card .activity-photos{grid-column:1/4}}
 
+
+.video-memory-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;background:linear-gradient(145deg,#fff,#f2f8f2);border:1px solid #dce8dc;border-radius:19px;padding:13px;margin:10px 0;box-shadow:0 6px 17px rgba(20,45,32,.07)}.video-memory-card video{width:100%;max-height:300px;object-fit:contain;background:#101713;border-radius:13px;margin-top:9px}.video-memory-card .video-meta{font-size:11px;color:var(--muted);margin:5px 0}.video-done{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;background:#edf5e8;padding:9px 11px;border-radius:11px;margin-top:9px}.video-done input{width:18px;height:18px;accent-color:#287346}.music-card{background:linear-gradient(145deg,#fff 0%,#f8fbf8 100%)}.music-card audio{accent-color:#20372a}.music-card .music-play-area{min-width:0}.music-card a{font-size:11px}.music-card .session-date{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -118,7 +120,7 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  <div class="hero-meta"><span class="chip">🏃 Running</span><span class="chip">💪 Strength</span><span class="chip">🚴 Cycling</span><span class="chip">💃 Zumba</span><span class="chip">🏆 22 Fitness Challenges</span></div>
 </header>
 <nav class="nav" id="nav">
- <button class="active" data-page="home">Home</button><button data-page="log">Run diary</button><button data-page="gym">Gym diary</button><button data-page="cycling">Cycling diary</button><button data-page="zumba">Zumba diary</button><button data-page="todos">✓ To-Do List</button><button data-page="challenges">22 Challenges</button><button data-page="achievements">🏅 Achievements</button><button data-page="profile">👤 Profile</button><button data-page="moments">📸 Moments</button><button data-page="reports">📊 Reports</button><button data-page="settings">Settings</button>
+ <button class="active" data-page="home">Home</button><button data-page="log">Run diary</button><button data-page="gym">Gym diary</button><button data-page="cycling">Cycling diary</button><button data-page="zumba">Zumba diary</button><button data-page="todos">✓ To-Do List</button><button data-page="challenges">22 Challenges</button><button data-page="achievements">🏅 Achievements</button><button data-page="profile">👤 Profile</button><button data-page="moments">📸 Moments</button><button data-page="reports">📊 Reports</button><button data-page="music">🎵 Music Playlist</button><button data-page="videos">🎬 Video Proof</button><button data-page="settings">Settings</button>
 </nav>
 <main>
 <section class="page active" id="page-home">
@@ -138,6 +140,7 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 </section>
 <section class="page" id="page-log">
  <div class="section-head"><div><h2>Run diary</h2><div class="sub">Capture the miles, effort and how you felt.</div></div></div>
+ <section class="section"><div class="section-head"><div><h2>Saved running sessions</h2><div class="sub">Your saved Run Diary entries</div></div></div><div class="days" id="savedLogs"></div></section>
  <div class="card">
  <div class="field"><label for="logDay">SESSION DATE</label><input id="logDay" type="date"></div>
  <div class="formgrid"><div class="field"><label for="actualKm">ACTUAL DISTANCE (KM)</label><input id="actualKm" type="number" min="0" step=".1" placeholder="e.g. 6.0"></div><div class="field"><label for="runTime">TIME</label><input id="runTime" placeholder="e.g. 42:30"></div></div>
@@ -147,10 +150,11 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  <div class="field"><label for="runPhotos">ACTIVITY PHOTOS (SELECT MULTIPLE)</label><input id="runPhotos" type="file" accept="image/*" multiple><div class="sub">Add several photos as proof or memories for this run.</div></div>
  <button class="btn full" id="saveLog">Save run log</button><div class="reminderstatus" id="savedHint">Up to 2 entries per activity per day. Logs are stored locally in this browser.</div>
  </div>
- <section class="section"><div class="section-head"><div><h2>Saved running sessions</h2><div class="sub">Your saved Run Diary entries</div></div></div><div class="days" id="savedLogs"></div></section>
+ 
 </section>
 <section class="page" id="page-gym">
  <div class="section-head"><div><h2>Gym diary</h2><div class="sub">Log strength sessions alongside your running.</div></div></div>
+ <section class="section"><div class="section-head"><div><h2>Saved gym sessions</h2><div class="sub">Stored on this device in this browser.</div></div></div><div id="gymSessions" class="days"></div></section>
  <div class="card">
   <div class="formgrid">
    <div class="field"><label for="gymDate">DATE</label><input id="gymDate" type="date"></div>
@@ -162,10 +166,11 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
   <div class="field"><label for="gymPhotos">ACTIVITY PHOTOS (SELECT MULTIPLE)</label><input id="gymPhotos" type="file" accept="image/*" multiple><div class="sub">Add several workout photos.</div></div>
   <button class="btn full" id="saveGym">Save gym session</button><div class="reminderstatus">Workout entries are accepted for today only.</div>
  </div>
- <section class="section"><div class="section-head"><div><h2>Saved gym sessions</h2><div class="sub">Stored on this device in this browser.</div></div></div><div id="gymSessions" class="days"></div></section>
+ 
 </section>
 <section class="page" id="page-cycling">
  <div class="section-head"><div><h2>Cycling diary</h2><div class="sub">Record indoor or outdoor rides, distance, time and effort.</div></div></div>
+ <section class="section"><h2>Saved cycling sessions</h2><div class="days" id="cyclingSessions"></div></section>
  <div class="card">
   <div class="formgrid">
    <div class="field"><label for="cyclingDate">DATE</label><input id="cyclingDate" type="date"></div>
@@ -177,10 +182,11 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
   <div class="field"><label for="cyclingPhotos">ACTIVITY PHOTOS (SELECT MULTIPLE)</label><input id="cyclingPhotos" type="file" accept="image/*" multiple><div class="sub">Add several ride photos.</div></div>
   <button class="btn full" id="saveCycling">Save cycling session</button>
  </div>
- <section class="section"><h2>Saved cycling sessions</h2><div class="days" id="cyclingSessions"></div></section>
+ 
 </section>
 <section class="page" id="page-zumba">
  <div class="section-head"><div><h2>Zumba diary</h2><div class="sub">Track dance fitness sessions, duration and intensity.</div></div></div>
+ <section class="section"><h2>Saved Zumba sessions</h2><div class="days" id="zumbaSessions"></div></section>
  <div class="card">
   <div class="formgrid">
    <div class="field"><label for="zumbaDate">DATE</label><input id="zumbaDate" type="date"></div>
@@ -192,10 +198,19 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
   <div class="field"><label for="zumbaPhotos">ACTIVITY PHOTOS (SELECT MULTIPLE)</label><input id="zumbaPhotos" type="file" accept="image/*" multiple><div class="sub">Add several Zumba photos.</div></div>
   <button class="btn full" id="saveZumba">Save Zumba session</button>
  </div>
- <section class="section"><h2>Saved Zumba sessions</h2><div class="days" id="zumbaSessions"></div></section>
+ 
 </section>
 <section class="page" id="page-todos">
  <div class="section-head"><div><h2>Fitness To-Do List</h2><div class="sub">Keep your daily fitness tasks here. Tasks stay until you manually delete them.</div></div></div>
+
+ <div class="stats">
+  <div class="stat"><div class="num" id="todoTotal">0</div><div class="lbl">TOTAL TASKS</div></div>
+  <div class="stat"><div class="num" id="todoDone">0</div><div class="lbl">COMPLETED</div></div>
+  <div class="stat"><div class="num" id="todoPending">0</div><div class="lbl">PENDING</div></div>
+ </div>
+ <div class="section-head"><div><h2>Your tasks</h2><div class="sub">Tick a task when it is done. Use the three-dot menu to edit or delete it.</div></div></div>
+ <div class="days" id="todoList"></div>
+ <div class="section-head"><div><h2>Add a new task</h2><div class="sub">Create a task or choose a quick suggestion.</div></div></div>
  <div class="card">
   <div class="field"><label for="todoInput">ADD A TASK</label><input id="todoInput" maxlength="100" placeholder="e.g. Complete 20-minute walk"></div>
   <button class="btn full" id="addTodo">+ Add task</button>
@@ -208,13 +223,6 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
    <button class="filter" data-suggest="Prepare water and recovery">💧 Hydration & recovery</button>
   </div>
  </div>
- <div class="stats">
-  <div class="stat"><div class="num" id="todoTotal">0</div><div class="lbl">TOTAL TASKS</div></div>
-  <div class="stat"><div class="num" id="todoDone">0</div><div class="lbl">COMPLETED</div></div>
-  <div class="stat"><div class="num" id="todoPending">0</div><div class="lbl">PENDING</div></div>
- </div>
- <div class="section-head"><div><h2>Your tasks</h2><div class="sub">Tick a task when it is done. Use the three-dot menu to edit or delete it.</div></div></div>
- <div class="days" id="todoList"></div>
 </section>
 
 <section class="page" id="page-challenges">
@@ -263,6 +271,11 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 </section>
 <section class="page" id="page-moments">
  <div class="section-head"><div><h2>Events & moments</h2><div class="sub">Save photos and memories from your races, workouts and classes.</div></div></div>
+ <section class="section"><div class="section-head"><div><h2>Your memories</h2><div class="sub">Your event photo gallery.</div></div></div>
+  <div class="filters" id="momentFilters"><button class="filter active" data-mfilter="All">All moments</button><button class="filter" data-mfilter="Running events">Running events</button><button class="filter" data-mfilter="Gym events">Gym events</button><button class="filter" data-mfilter="Cycling events">Cycling events</button><button class="filter" data-mfilter="Zumba events">Zumba events</button><button class="filter" data-mfilter="Others">Others</button></div>
+  <div class="days" id="momentGallery"></div>
+ </section>
+ <div class="section-head"><div><h2>Add a new memory</h2><div class="sub">Save another event or special moment.</div></div></div>
  <div class="card">
   <div class="field"><label for="momentCategory">EVENT CATEGORY</label><select id="momentCategory"><option>Running events</option><option>Gym events</option><option>Cycling events</option><option>Zumba events</option><option>Others</option></select></div>
   <div class="field"><label for="momentTitle">EVENT / MOMENT TITLE</label><input id="momentTitle" maxlength="80" placeholder="e.g. My first half marathon"></div>
@@ -272,10 +285,7 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
   <div class="sub" id="momentPhotoHint">Choose a photo. It will be resized for storage on this device.</div>
   <button class="btn full" id="saveMoment">Save event moment</button>
  </div>
- <section class="section"><div class="section-head"><div><h2>Your memories</h2><div class="sub">Your event photo gallery.</div></div></div>
-  <div class="filters" id="momentFilters"><button class="filter active" data-mfilter="All">All moments</button><button class="filter" data-mfilter="Running events">Running events</button><button class="filter" data-mfilter="Gym events">Gym events</button><button class="filter" data-mfilter="Cycling events">Cycling events</button><button class="filter" data-mfilter="Zumba events">Zumba events</button><button class="filter" data-mfilter="Others">Others</button></div>
-  <div class="days" id="momentGallery"></div>
- </section>
+
  <p class="smallprint">Photos and memories are saved in this browser on this device. Export a backup from Settings before clearing browser data or changing phones.</p>
 </section>
 <section class="page" id="page-reports">
@@ -285,6 +295,37 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  <div class="stats"><div class="stat"><div class="num" id="reportRunKm">0.0</div><div class="lbl">RUN KM</div></div><div class="stat"><div class="num" id="reportCycleKm">0.0</div><div class="lbl">CYCLING KM</div></div><div class="stat"><div class="num" id="reportPhotos">0</div><div class="lbl">PHOTOS SAVED</div></div></div>
  <section class="section"><div class="section-head"><div><h2>Activity breakdown</h2><div class="sub">Session count and recorded time by activity.</div></div></div><div class="days" id="reportBreakdown"></div></section>
  <p class="smallprint">Reports use the dates and details saved in your diaries. Running time is included when entered as minutes:seconds or hours:minutes:seconds. Missing durations are not estimated. Weekly report covers the last 7 calendar days including today; monthly report covers the current calendar month.</p>
+</section>
+<section class="page" id="page-music">
+ <div class="section-head"><div><h2>🎵 Music Playlist</h2><div class="sub">Keep your workout songs and playlists together. Add streaming links or your own audio files.</div></div></div>
+ <div class="card" style="background:linear-gradient(135deg,#14251e,#294535);color:#fff;border:0"><div class="eyebrow" style="color:#d5f36b">YOUR TRAINING SOUNDTRACK</div><h2 style="font-size:24px;margin:8px 0">Find your rhythm.</h2><p style="font-size:12px;color:#d5dfd8;line-height:1.6;margin:0">Save songs for Running, Gym, Cycling and Zumba. Streaming links open in their service; uploaded audio plays here.</p></div>
+ <div class="section"><div class="section-head"><div><h2>Saved songs &amp; playlists</h2><div class="sub" id="musicCount">0 songs saved</div></div></div>
+  <div class="filters" id="musicFilters"><button class="filter active" data-music-filter="All activities">All</button><button class="filter" data-music-filter="Running">🏃 Running</button><button class="filter" data-music-filter="Gym">💪 Gym</button><button class="filter" data-music-filter="Cycling">🚴 Cycling</button><button class="filter" data-music-filter="Zumba">💃 Zumba</button><button class="filter" data-music-filter="Other">Other</button></div>
+  <div class="days" id="musicList"><div class="card sub">No songs saved yet. Use the Add a song section below to get started.</div></div>
+ </div>
+ <div class="section"><div class="section-head"><div><h2>Add a song</h2><div class="sub">Add a YouTube / Spotify link, or upload an audio file.</div></div></div>
+  <div class="card">
+   <div class="field"><label for="musicTitle">SONG / PLAYLIST NAME</label><input id="musicTitle" placeholder="e.g. Eye of the Tiger"></div>
+   <div class="formgrid"><div class="field"><label for="musicArtist">ARTIST</label><input id="musicArtist" placeholder="Artist name"></div><div class="field"><label for="musicCategory">ACTIVITY</label><select id="musicCategory"><option>Running</option><option>Gym</option><option>Cycling</option><option>Zumba</option><option>Other</option></select></div></div>
+   <div class="field"><label for="musicUrl">SONG / PLAYLIST LINK (OPTIONAL)</label><input id="musicUrl" type="url" placeholder="https://youtube.com/... or https://open.spotify.com/..."></div>
+   <div class="field"><label for="musicFile">OR UPLOAD YOUR AUDIO (MP3, M4A, WAV, OGG)</label><input id="musicFile" type="file" accept="audio/*"><div class="sub">For reliable local storage, choose a small audio file (up to 1.5 MB). Large music files are better saved as streaming links.</div></div>
+   <div class="actions"><button class="btn full" id="saveMusic">＋ Add to playlist</button><button class="btn light" id="cancelMusicEdit" style="display:none">Cancel edit</button></div>
+   <div class="sub" id="musicFormHint">Your playlist is saved on this device in this browser.</div>
+  </div>
+ </div>
+ <p class="smallprint">Only upload audio you own or have permission to use. Streaming links require an internet connection and may open the YouTube / Spotify app or website. Uploaded audio is stored locally in this browser and included in your app's JSON backup.</p>
+</section>
+<section class="page" id="page-videos">
+ <div class="section-head"><div><h2>🎬 Activity Video Proof</h2><div class="sub">Save short videos showing your workouts and mark each activity as performed.</div></div></div>
+ <div class="card" style="background:linear-gradient(135deg,#14251e,#294535);color:#fff;border:0"><div class="eyebrow" style="color:#d5f36b">YOUR FITNESS IN ACTION</div><h2 style="font-size:23px;margin:8px 0">Capture. Complete. Remember.</h2><p style="font-size:12px;color:#d5dfd8;line-height:1.6;margin:0">Upload up to 10 videos in total. Mark a video as performed when you've completed the activity. Use the three-dot menu to delete a video.</p><div class="stats" style="margin-top:14px"><div class="stat"><div class="num" id="videoCount">0/10</div><div class="lbl">VIDEOS SAVED</div></div><div class="stat"><div class="num" id="videoDoneCount">0</div><div class="lbl">MARKED PERFORMED</div></div></div></div>
+ <div class="section"><div class="section-head"><div><h2>Saved activity videos</h2><div class="sub">Tick “Performed” after completing the activity. Open ⋮ for delete.</div></div></div><div class="days" id="videoList"><div class="card sub">No videos saved yet. Use the Add activity video section below to upload your first video.</div></div></div>
+ <div class="section"><div class="section-head"><div><h2>Add activity video</h2><div class="sub">Choose a video and give it a name.</div></div></div><div class="card">
+  <div class="field"><label for="videoTitle">VIDEO / ACTIVITY NAME</label><input id="videoTitle" maxlength="80" placeholder="e.g. 5 km morning run"></div>
+  <div class="formgrid"><div class="field"><label for="videoCategory">ACTIVITY</label><select id="videoCategory"><option>Running</option><option>Gym</option><option>Cycling</option><option>Zumba</option><option>Other</option></select></div><div class="field"><label for="videoDate">DATE</label><input id="videoDate" type="date"></div></div>
+  <div class="field"><label for="videoFile">UPLOAD VIDEO</label><input id="videoFile" type="file" accept="video/*"><div class="sub">Maximum 10 videos saved in total. Each video can be up to 20 MB. Short clips are recommended to save device storage.</div></div>
+  <button class="btn full" id="saveVideo">＋ Save video</button><div class="sub" id="videoFormHint">Videos are stored on this device in this browser, not online.</div>
+ </div></div>
+ <p class="smallprint">Video storage uses your browser's local device storage. Export a backup before changing phones or clearing browser data. Large video files can use storage quickly; keep the clips short.</p>
 </section>
 <section class="page" id="page-settings">
  <div class="section-head"><div><h2>Settings</h2><div class="sub">Manage reminders and protect your fitness data.</div></div></div>
@@ -299,11 +340,11 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 </main>
 <p class="smallprint">FIT MILES & MUSCLE · FITNESS COMPANION 4.0<br>Training guide only. Adapt the plan to your fitness and recovery; seek medical advice for concerning symptoms.</p>
 </div>
-<div class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="log"><span>▤</span>Run diary</button><button data-page="gym"><span>💪</span>Gym</button><button data-page="challenges"><span>🏆</span>Challenges</button><button data-page="achievements"><span>🏅</span>Achievements</button><button data-page="profile"><span>👤</span>Profile</button><button data-page="moments"><span>📸</span>Moments</button><button data-page="reports"><span>📊</span>Reports</button></div>
+<div class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="log"><span>▤</span>Run diary</button><button data-page="gym"><span>💪</span>Gym</button><button data-page="challenges"><span>🏆</span>Challenges</button><button data-page="achievements"><span>🏅</span>Achievements</button><button data-page="profile"><span>👤</span>Profile</button><button data-page="moments"><span>📸</span>Moments</button><button data-page="reports"><span>📊</span>Reports</button><button data-page="music"><span>🎵</span>Music</button><button data-page="videos"><span>🎬</span>Videos</button></div>
 <div class="toast" id="toast"></div>
 <script>
 const KEY="fit_miles_muscle_road21k_v2";
-function fresh(){return {logs:{},gymLogs:[],cyclingLogs:[],zumbaLogs:[],challengeDone:[],challengeCompletions:{},challengeSetVersion:4,profile:{name:"",memberId:""},moments:[],todos:[],reminderTime:"05:30",reminder:"off"}}
+function fresh(){return {logs:{},gymLogs:[],cyclingLogs:[],zumbaLogs:[],challengeDone:[],challengeCompletions:{},challengeSetVersion:4,profile:{name:"",memberId:""},moments:[],todos:[],musicTracks:[],videoEntries:[],reminderTime:"05:30",reminder:"off"}}
 function load(){try{return {...fresh(),...(JSON.parse(localStorage.getItem(KEY))||{})}}catch(e){return fresh()}}
 let state=load();
 Object.keys(state.logs||{}).forEach(date=>{const value=state.logs[date];if(value&&!Array.isArray(value))state.logs[date]=[value]});
@@ -311,7 +352,7 @@ Object.keys(state.logs||{}).forEach(date=>{const value=state.logs[date];if(value
 if(state.challengeSetVersion!==4){state.challengeDone=[];state.challengeCompletions=state.challengeCompletions||{};state.challengeSetVersion=4;}
 state.challengeCompletions=state.challengeCompletions||{};
 state.profile=state.profile||{name:"",memberId:""};
-state.moments=state.moments||[];state.todos=state.todos||[];
+state.moments=state.moments||[];state.todos=state.todos||[];state.musicTracks=state.musicTracks||[];state.videoEntries=state.videoEntries||[];
 const momentCategoryMap={"Marathon":"Running events","Half Marathon":"Running events","Gym Event":"Gym events","Zumba Class":"Zumba events","Cycling Event":"Cycling events"};
 state.moments.forEach(m=>{if(momentCategoryMap[m.category])m.category=momentCategoryMap[m.category];else if(!["Running events","Gym events","Cycling events","Zumba events","Others"].includes(m.category))m.category="Others";});
 function makeMemberId(){const bytes=new Uint8Array(4);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<4;i++)bytes[i]=Math.floor(Math.random()*256);return "FMM-"+Array.from(bytes).map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase()}
@@ -345,7 +386,7 @@ function renderSavedLogs(){
   el.appendChild(node);
  });
 }
-function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="log")fillLog();if(page==="gym")renderGym();if(page==="cycling")renderActivityLogs("cycling");if(page==="zumba")renderActivityLogs("zumba");if(page==="todos")renderTodos();if(page==="challenges")renderChallenges();if(page==="achievements")renderAchievements();if(page==="profile")renderProfile();if(page==="moments")renderMoments();if(page==="reports")renderReports();window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="log")fillLog();if(page==="gym")renderGym();if(page==="cycling")renderActivityLogs("cycling");if(page==="zumba")renderActivityLogs("zumba");if(page==="todos")renderTodos();if(page==="challenges")renderChallenges();if(page==="achievements")renderAchievements();if(page==="profile")renderProfile();if(page==="moments")renderMoments();if(page==="reports")renderReports();if(page==="music")renderMusic();if(page==="videos")renderVideos();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 const logDay=document.getElementById("logDay");logDay.value=new Date().toISOString().slice(0,10);
 let editingRunIndex=-1;
@@ -623,13 +664,31 @@ function renderReports(){
  document.getElementById("reportPeriodLabel").textContent=label;document.getElementById("reportSessions").textContent=count;document.getElementById("reportActiveDays").textContent=days;document.getElementById("reportMinutes").textContent=Math.round(totalMin);document.getElementById("reportRunKm").textContent=runKm.toFixed(1);document.getElementById("reportCycleKm").textContent=cycleKm.toFixed(1);document.getElementById("reportPhotos").textContent=photos;
  const el=document.getElementById("reportBreakdown");el.innerHTML="";["Running","Gym","Cycling","Zumba"].forEach((kind,i)=>{const r=rows.filter(x=>x.kind===kind),km=r.reduce((a,x)=>a+x.km,0),mins=r.reduce((a,x)=>a+x.minutes,0),icons=["🏃","💪","🚴","💃"];const n=document.createElement("article");n.className="day";n.innerHTML=`<div class="daynum">${icons[i]}</div><div><div class="daytitle">${kind}</div><div class="daynote">${r.length} sessions · ${Math.round(mins)} minutes${kind==="Running"||kind==="Cycling"?` · ${km.toFixed(1)} km`:""}</div></div>`;el.appendChild(n)});
 }
+let editingMusicId=null,musicFilter="All activities";
+function renderMusic(){const el=document.getElementById("musicList");if(!el)return;el.innerHTML="";const all=state.musicTracks||[];document.getElementById("musicCount").textContent=`${all.length} song${all.length===1?"":"s"} saved`;const items=all.filter(t=>musicFilter==="All activities"||t.category===musicFilter);if(!items.length){el.innerHTML='<div class="card sub">No songs in this playlist yet. Add a song or choose another activity filter.</div>';return}items.slice().reverse().forEach(t=>{const n=document.createElement("article");n.className="day session-memory-card music-card";const icon={Running:"🏃",Gym:"💪",Cycling:"🚴",Zumba:"💃",Other:"🎧"}[t.category]||"🎵";n.innerHTML=`<div class="daynum">${icon}</div><div class="session-main"><div class="session-title-row"><div class="daytitle"></div><span class="session-date"></span></div><div class="session-metrics"><span class="metric-pill">🎼 ${t.category}</span>${t.artist?`<span class="metric-pill">👤 ${escapeMusicText(t.artist)}</span>`:""}</div><div class="music-play-area"></div></div><details class="todo-menu session-menu"><summary aria-label="Song options">⋮</summary><div class="todo-menu-options"><button type="button" data-music-edit>✏️ Edit</button><button type="button" data-music-delete>🗑 Delete</button></div></details>`;n.querySelector(".daytitle").textContent=t.title;n.querySelector(".session-date").textContent=t.audio?"🎧 Uploaded audio":"🔗 Streaming link";const area=n.querySelector(".music-play-area");if(t.audio){const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=t.audio;a.style="width:100%;max-width:100%;margin-top:8px";area.appendChild(a)}if(t.url){const u=document.createElement("a");u.href=t.url;u.target="_blank";u.rel="noopener noreferrer";u.className="btn light";u.style="display:inline-block;text-decoration:none;margin-top:8px";u.textContent="▶ Open song / playlist";area.appendChild(u)}n.querySelector("[data-music-edit]").onclick=()=>editMusic(t.id);n.querySelector("[data-music-delete]").onclick=()=>{if(confirm(`Delete “${t.title}” from your playlist?`)){state.musicTracks=state.musicTracks.filter(x=>x.id!==t.id);persist();renderMusic();toast("Song deleted")}};el.appendChild(n)})}
+function escapeMusicText(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function resetMusicForm(){editingMusicId=null;["musicTitle","musicArtist","musicUrl"].forEach(id=>document.getElementById(id).value="");document.getElementById("musicCategory").value="Running";document.getElementById("musicFile").value="";document.getElementById("saveMusic").textContent="＋ Add to playlist";document.getElementById("cancelMusicEdit").style.display="none";document.getElementById("musicFormHint").textContent="Your playlist is saved on this device in this browser."}
+function editMusic(id){const t=state.musicTracks.find(x=>x.id===id);if(!t)return;editingMusicId=id;document.getElementById("musicTitle").value=t.title;document.getElementById("musicArtist").value=t.artist||"";document.getElementById("musicUrl").value=t.url||"";document.getElementById("musicCategory").value=t.category||"Other";document.getElementById("musicFile").value="";document.getElementById("saveMusic").textContent="Save changes";document.getElementById("cancelMusicEdit").style.display="inline-block";document.getElementById("musicFormHint").textContent=t.audio?"Choose a new audio file only if you want to replace the existing upload.":"You can update the song details or add an audio file.";window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("saveMusic").onclick=async()=>{const title=document.getElementById("musicTitle").value.trim(),artist=document.getElementById("musicArtist").value.trim(),category=document.getElementById("musicCategory").value,url=document.getElementById("musicUrl").value.trim(),file=document.getElementById("musicFile").files[0];if(!title){toast("Enter a song or playlist name");return}if(url){try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch(e){toast("Enter a valid http or https link");return}}if(!url&&!file&&!editingMusicId){toast("Add a song link or upload an audio file");return}if(file&&(!file.type.startsWith("audio/")||file.size>1.5*1024*1024)){toast("Choose an audio file up to 1.5 MB");return}const wasEditing=!!editingMusicId;const btn=document.getElementById("saveMusic");btn.disabled=true;try{let old=state.musicTracks.find(x=>x.id===editingMusicId),audio=old?.audio||"";if(file)audio=await new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=reject;r.onload=()=>resolve(r.result);r.readAsDataURL(file)});const track={id:editingMusicId||("music-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)),title,artist,category,url,audio};if(editingMusicId)state.musicTracks=state.musicTracks.map(x=>x.id===editingMusicId?track:x);else state.musicTracks.push(track);persist();renderMusic();resetMusicForm();toast(wasEditing?"Playlist item updated":"Added to your playlist")}catch(e){toast("Could not save this audio. Try a smaller file or use a link.")}finally{btn.disabled=false}};
+document.getElementById("cancelMusicEdit").onclick=resetMusicForm;document.querySelectorAll("[data-music-filter]").forEach(b=>b.onclick=()=>{musicFilter=b.dataset.musicFilter;document.querySelectorAll("[data-music-filter]").forEach(x=>x.classList.toggle("active",x===b));renderMusic()});
 document.getElementById("backupBtn").onclick=()=>exportData();
-function exportData(){let blob=new Blob([JSON.stringify({app:"Fit Miles & Muscle",version:7,progress:state},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fit-miles-muscle-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Backup exported")}
+// Activity video files live in IndexedDB so large clips do not overload localStorage.
+const VIDEO_DB="fit-miles-muscle-video-store",VIDEO_STORE="clips";
+function openVideoDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(VIDEO_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(VIDEO_STORE))req.result.createObjectStore(VIDEO_STORE,{keyPath:"id"})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function putVideo(id,blob){const db=await openVideoDB();return new Promise((resolve,reject)=>{const tx=db.transaction(VIDEO_STORE,"readwrite");tx.objectStore(VIDEO_STORE).put({id,blob});tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function getVideo(id){const db=await openVideoDB();return new Promise((resolve,reject)=>{const r=db.transaction(VIDEO_STORE).objectStore(VIDEO_STORE).get(id);r.onsuccess=()=>{db.close();resolve(r.result?.blob||null)};r.onerror=()=>{db.close();reject(r.error)}})}
+async function removeVideo(id){const db=await openVideoDB();return new Promise((resolve,reject)=>{const tx=db.transaction(VIDEO_STORE,"readwrite");tx.objectStore(VIDEO_STORE).delete(id);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+function blobToDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
+function dataURLToBlob(url){const [head,data]=url.split(",");const mime=(head.match(/data:(.*?);base64/)||[])[1]||"video/mp4";const raw=atob(data),arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return new Blob([arr],{type:mime})}
+function renderVideos(){const list=document.getElementById("videoList");if(!list)return;const items=state.videoEntries||[];document.getElementById("videoCount").textContent=items.length+"/10";document.getElementById("videoDoneCount").textContent=items.filter(v=>v.performed).length;document.getElementById("saveVideo").disabled=items.length>=10;document.getElementById("videoFormHint").textContent=items.length>=10?"You've reached the 10-video limit. Delete a video to add another.":(10-items.length)+" video slots available.";list.innerHTML="";if(!items.length){list.innerHTML='<div class="card sub">No videos saved yet. Use the Add activity video section below to upload your first video.</div>';return}items.slice().reverse().forEach(v=>{const card=document.createElement("article");card.className="video-memory-card";card.innerHTML='<div><div class="session-title-row"><strong class="video-title"></strong><span class="session-date"></span></div><div class="video-meta"></div><video controls playsinline preload="metadata"></video><label class="video-done"><input type="checkbox" class="video-performed"> ✓ Activity performed</label></div><details class="todo-menu session-menu"><summary aria-label="Video options">⋮</summary><div class="todo-menu-options"><button type="button" data-video-delete>🗑 Delete video</button></div></details>';card.querySelector(".video-title").textContent=v.title;card.querySelector(".session-date").textContent=v.category;card.querySelector(".video-meta").textContent=new Date(v.date+"T12:00:00").toLocaleDateString()+" · "+(v.performed?"Performed":"Not marked performed");const video=card.querySelector("video");getVideo(v.id).then(blob=>{if(blob){video.src=URL.createObjectURL(blob);video.onloadeddata=()=>{video.dataset.objectUrl=video.src}}else video.replaceWith(Object.assign(document.createElement("div"),{className:"sub",textContent:"Video file unavailable. Restore it from a backup if you have one."}))}).catch(()=>{});const check=card.querySelector(".video-performed");check.checked=!!v.performed;check.onchange=()=>{v.performed=check.checked;persist();renderVideos()};card.querySelector("[data-video-delete]").onclick=async()=>{if(confirm("Delete this video permanently from this device?")){await removeVideo(v.id);state.videoEntries=state.videoEntries.filter(x=>x.id!==v.id);persist();renderVideos();toast("Video deleted")}};list.appendChild(card)})}
+document.getElementById("videoDate").value=localToday();
+document.getElementById("saveVideo").onclick=async()=>{const title=document.getElementById("videoTitle").value.trim(),file=document.getElementById("videoFile").files[0];if(!title){toast("Enter a video or activity name");return}if(!file){toast("Choose a video first");return}if(!(file.type||"").startsWith("video/")){toast("Choose a video file");return}if(file.size>20*1024*1024){toast("Choose a video up to 20 MB");return}if((state.videoEntries||[]).length>=10){toast("Maximum 10 videos. Delete one to add another.");return}const id="video-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);const btn=document.getElementById("saveVideo");btn.disabled=true;try{await putVideo(id,file);state.videoEntries.push({id,title,category:document.getElementById("videoCategory").value,date:document.getElementById("videoDate").value||localToday(),performed:false});persist();renderVideos();document.getElementById("videoTitle").value="";document.getElementById("videoFile").value="";toast("Video saved") }catch(e){await removeVideo(id).catch(()=>{});toast("Could not save video. Check available device storage.")}finally{btn.disabled=(state.videoEntries||[]).length>=10}};
+async function exportData(){try{const backup=JSON.parse(JSON.stringify(state));backup.videoFiles={};for(const v of (state.videoEntries||[])){const b=await getVideo(v.id);if(b)backup.videoFiles[v.id]=await blobToDataURL(b)}let blob=new Blob([JSON.stringify({app:"Fit Miles & Muscle",version:9,progress:backup},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fit-miles-muscle-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Backup exported with saved videos")}catch(e){toast("Could not export video backup. Try fewer or smaller clips.")}}
 document.getElementById("restoreBtn").onclick=()=>document.getElementById("restoreFile").click();
-document.getElementById("restoreFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),s=d.progress||d;if(!s.logs||typeof s.logs!=="object")throw Error();state={...fresh(),...s};if(state.challengeSetVersion!==4){state.challengeDone=[];state.challengeCompletions=state.challengeCompletions||{};state.challengeSetVersion=4;}
-state.challengeCompletions=state.challengeCompletions||{};state.profile=state.profile||{name:"",memberId:makeMemberId()};if(!state.profile.memberId)state.profile.memberId=makeMemberId();state.moments=state.moments||[];state.todos=state.todos||[];state.moments.forEach(m=>{const map={"Marathon":"Running events","Half Marathon":"Running events","Gym Event":"Gym events","Zumba Class":"Zumba events","Cycling Event":"Cycling events"};if(map[m.category])m.category=map[m.category];else if(!["Running events","Gym events","Cycling events","Zumba events","Others"].includes(m.category))m.category="Others";});persist();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderTodos();renderProfile();fillLog();toast("Backup imported")}catch(err){alert("That backup file could not be read.")}e.target.value=""};
+document.getElementById("restoreFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),s=d.progress||d;if(!s.logs||typeof s.logs!=="object")throw Error();state={...fresh(),...s};state.videoEntries=state.videoEntries||[];if(s.videoFiles){for(const [id,url] of Object.entries(s.videoFiles)){await putVideo(id,dataURLToBlob(url))}delete state.videoFiles;}if(state.challengeSetVersion!==4){state.challengeDone=[];state.challengeCompletions=state.challengeCompletions||{};state.challengeSetVersion=4;}
+state.challengeCompletions=state.challengeCompletions||{};state.profile=state.profile||{name:"",memberId:makeMemberId()};if(!state.profile.memberId)state.profile.memberId=makeMemberId();state.moments=state.moments||[];state.todos=state.todos||[];state.moments.forEach(m=>{const map={"Marathon":"Running events","Half Marathon":"Running events","Gym Event":"Gym events","Zumba Class":"Zumba events","Cycling Event":"Cycling events"};if(map[m.category])m.category=map[m.category];else if(!["Running events","Gym events","Cycling events","Zumba events","Others"].includes(m.category))m.category="Others";});persist();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderTodos();renderProfile();renderVideos();renderMusic();fillLog();toast("Backup imported")}catch(err){alert("That backup file could not be read.")}e.target.value=""};
 document.getElementById("saveReminder").onclick=async()=>{state.reminderTime=document.getElementById("reminderTime").value||"05:30";state.reminder=document.getElementById("reminderEnabled").value;if(state.reminder==="on"){if(!("Notification"in window)){state.reminder="off";document.getElementById("reminderEnabled").value="off";document.getElementById("reminderStatus").textContent="Notifications are not supported in this browser. Use your phone's Clock app for a reliable reminder."}else{let p=await Notification.requestPermission();if(p!=="granted"){state.reminder="off";document.getElementById("reminderEnabled").value="off";document.getElementById("reminderStatus").textContent="Notification permission was not granted. You can set a reminder in your phone's Clock app."}else{document.getElementById("reminderStatus").textContent="Notification permission granted. This standalone page cannot reliably run a scheduled reminder while closed; use your phone's Clock app for a dependable daily alarm."}}}else document.getElementById("reminderStatus").textContent="In-app reminder is off. For dependable reminders, use your phone's Clock app.";persist();toast("Reminder preference saved")};
-document.getElementById("resetBtn").onclick=()=>{if(confirm("Reset all running, gym, cycling, Zumba logs, challenges and preferences? Export a backup first if you want to keep them.")){const keepProfile=state.profile,keepMoments=state.moments,keepTodos=state.todos||[];state=fresh();state.profile=keepProfile;state.moments=keepMoments;state.todos=keepTodos;persist();renderTodos();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderProfile();fillLog();// GPS run tracker: browser geolocation, elapsed time, distance and average pace.
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Reset all running, gym, cycling, Zumba logs, challenges and preferences? Export a backup first if you want to keep them.")){const keepProfile=state.profile,keepMoments=state.moments,keepTodos=state.todos||[],keepVideos=state.videoEntries||[],keepMusic=state.musicTracks||[];state=fresh();state.profile=keepProfile;state.moments=keepMoments;state.todos=keepTodos;state.videoEntries=keepVideos;state.musicTracks=keepMusic;persist();renderTodos();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderChallenges();renderMoments();renderProfile();fillLog();// GPS run tracker: browser geolocation, elapsed time, distance and average pace.
 let gpsWatch=null,gpsStartedAt=0,gpsElapsed=0,gpsTimer=null,gpsMeters=0,gpsPoints=[],gpsLast=null,gpsActive=false;
 const gpsFmt=t=>{let s=Math.floor(t),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return h?`${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`:`${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`};
 function gpsRefresh(){let sec=gpsElapsed+(gpsActive?(Date.now()-gpsStartedAt)/1000:0);document.getElementById("gpsDistance").textContent=(gpsMeters/1000).toFixed(2);document.getElementById("gpsTime").textContent=gpsFmt(sec);document.getElementById("gpsPace").textContent=gpsMeters>20&&sec>0?gpsFmt(sec/(gpsMeters/1000)):'—';document.getElementById("gpsSave").disabled=gpsActive||gpsMeters<20;}
@@ -651,7 +710,7 @@ document.getElementById("gpsStop").onclick=()=>{if(!gpsActive)return;gpsElapsed+
 document.getElementById("gpsSave").onclick=()=>{if(gpsActive||gpsMeters<20)return;let today=localToday(),km=(gpsMeters/1000).toFixed(2),time=gpsFmt(gpsElapsed),existing=state.logs[today];if(existing?.saved&&!confirm("A run is already saved for today. Replace it with this GPS run?"))return;state.logs[today]={km,time,effort:"GPS tracked",date:today,notes:"Recorded with in-app GPS tracker",saved:true};persist();toast("GPS run saved to Run Diary");showPage("log")};
 document.getElementById("gpsReset").onclick=()=>{if(gpsActive){toast("Stop the run before resetting");return}gpsMeters=0;gpsElapsed=0;gpsPoints=[];gpsLast=null;gpsRefresh();gpsDraw();document.getElementById("gpsStatus").textContent="Ready to run";document.getElementById("gpsHint").textContent="Allow location access and keep this page open while tracking."};
 document.getElementById("reminderTime").value=state.reminderTime;document.getElementById("reminderEnabled").value=state.reminder;document.getElementById("runDate").value=localToday();
-gpsRefresh();gpsDraw();renderDashboard();renderSavedLogs();renderReports();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderTodos();renderChallenges();renderAchievements();renderProfile();renderMoments();fillLog();
+gpsRefresh();gpsDraw();renderDashboard();renderSavedLogs();renderReports();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderTodos();renderChallenges();renderAchievements();renderProfile();renderMoments();renderMusic();renderVideos();fillLog();
 </script>
 
 <script>
