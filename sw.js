@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fit-miles-muscle-shell-v7';
+const CACHE_NAME = 'fit-miles-muscle-shell-v12';
 const APP_SHELL = [
   './',
   './index.html',
