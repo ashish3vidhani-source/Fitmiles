@@ -62,6 +62,7 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 
 
 .todo-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.saved-order-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.saved-order-controls .btn{padding:6px 10px;font-size:11px;min-height:32px}.saved-order-controls button:disabled{opacity:.35;cursor:not-allowed}.todo-menu-options button:disabled{opacity:.35;cursor:not-allowed}
 .todo-row{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
 .todo-check{width:21px;height:21px;accent-color:#1b6b42}
 .todo-title{font-size:13px;font-weight:800;overflow-wrap:anywhere}
@@ -110,6 +111,68 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 
 
 .video-memory-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;background:linear-gradient(145deg,#fff,#f2f8f2);border:1px solid #dce8dc;border-radius:19px;padding:13px;margin:10px 0;box-shadow:0 6px 17px rgba(20,45,32,.07)}.video-memory-card video{width:100%;max-height:300px;object-fit:contain;background:#101713;border-radius:13px;margin-top:9px}.video-memory-card .video-meta{font-size:11px;color:var(--muted);margin:5px 0}.video-done{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;background:#edf5e8;padding:9px 11px;border-radius:11px;margin-top:9px}.video-done input{width:18px;height:18px;accent-color:#287346}.music-card{background:linear-gradient(145deg,#fff 0%,#f8fbf8 100%)}.music-card audio{accent-color:#20372a}.music-card .music-play-area{min-width:0}.music-card a{font-size:11px}.music-card .session-date{white-space:nowrap}
+
+/* Luxury home dashboard refresh */
+.home-intro{position:relative;overflow:hidden;margin:7px 0 16px;padding:23px 20px 21px;border-radius:23px;color:#f8f6ef;background:radial-gradient(circle at 90% 8%,rgba(214,184,112,.24),transparent 31%),linear-gradient(132deg,#0d1c16 0%,#1d392b 58%,#304a36 100%);box-shadow:0 16px 34px rgba(15,35,24,.16)}
+.home-intro:after{content:"FMM";position:absolute;right:-9px;bottom:-30px;font-size:88px;line-height:1;font-weight:950;letter-spacing:-8px;color:rgba(255,255,255,.045);pointer-events:none}
+.home-kicker{font-size:9px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase;color:#d8bd7b;position:relative;z-index:1}
+.home-intro h2{font-size:clamp(25px,6vw,34px);line-height:1.08;letter-spacing:-1.1px;margin:10px 0 8px;color:#fff;max-width:440px;position:relative;z-index:1}
+.home-intro p{font-size:12px;line-height:1.65;color:#d8e1d9;max-width:470px;margin:0;position:relative;z-index:1}
+.home-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px;position:relative;z-index:1}
+.home-cta button{border:1px solid rgba(230,215,174,.45);background:rgba(255,255,255,.08);color:#fff;border-radius:11px;padding:10px 13px;font-size:11px;font-weight:850}
+.home-cta button:first-child{background:#d9bd7d;color:#17251c;border-color:#d9bd7d}
+.home-section-label{display:flex;align-items:center;gap:9px;margin:18px 2px 9px;color:#6d786f;font-size:9px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
+.home-section-label:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d9dfd7,transparent)}
+#page-home .stats{gap:9px;margin:0 0 12px}
+#page-home .stat{position:relative;overflow:hidden;border-radius:16px;padding:14px 12px;background:linear-gradient(150deg,#fff 0%,#f8faf6 100%);border:1px solid #e2e8df;box-shadow:0 7px 19px rgba(21,43,30,.045)}
+#page-home .stat:after{content:"";position:absolute;width:38px;height:38px;border-radius:50%;right:-14px;top:-14px;background:rgba(202,224,163,.2)}
+#page-home .stat .num{color:#1d392b;font-size:clamp(22px,5vw,29px)}
+#page-home .stat .lbl{font-size:9px;letter-spacing:.7px;font-weight:850;color:#7b867d}
+.home-challenge-card{background:linear-gradient(120deg,#fff 0%,#f6f8f1 100%);border:1px solid #e2e8dc;border-radius:18px;padding:16px;box-shadow:0 7px 20px rgba(21,43,30,.045)}
+.home-challenge-card .section-head h2{font-size:17px;color:#1d392b}
+.home-challenge-card .sub{font-size:11px}
+.home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.home-shortcut{display:flex;align-items:center;gap:11px;text-align:left;padding:13px 12px;border:1px solid #e2e8e1;border-radius:15px;background:linear-gradient(145deg,#fff,#f8faf7);box-shadow:0 5px 16px rgba(20,43,29,.04);color:#1b2b22}
+.home-shortcut .shortcut-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:#edf4e5;font-size:20px}
+.home-shortcut strong{display:block;font-size:11px;font-weight:900}
+.home-shortcut small{display:block;color:#7a857d;font-size:9px;margin-top:3px}
+.home-guidance{border-radius:17px;background:linear-gradient(145deg,#f7f8f3,#fff);border:1px solid #e6e9e1;padding:14px 15px}
+.home-guidance .tip{font-size:11px;padding:9px 0}
+@media(max-width:390px){.home-intro{padding:20px 16px}.home-shortcuts{gap:7px}.home-shortcut{padding:11px 9px;gap:8px}.home-shortcut .shortcut-icon{width:34px;height:34px;flex-basis:34px}}
+
+
+/* Discipline & motivation home feature */
+.home-quote{position:relative;overflow:hidden;margin:0 0 16px;padding:0 17px 15px;border-radius:19px;background:linear-gradient(135deg,#f8f3e7 0%,#fffdf7 55%,#edf2e8 100%);border:1px solid #e6dcc2;box-shadow:0 9px 22px rgba(42,49,34,.06)}
+.quote-art{display:block;width:calc(100% + 34px);height:142px;object-fit:cover;margin:0 -17px 14px;background:#1b3528}
+.quote-label,.quote-text,.quote-sign,.quote-actions{margin-left:0;margin-right:0}
+.home-quote:before{content:"“";position:absolute;right:12px;top:-23px;font-family:Georgia,serif;font-size:112px;line-height:1;color:rgba(158,128,69,.13);pointer-events:none}
+.quote-label{font-size:9px;font-weight:950;letter-spacing:2px;text-transform:uppercase;color:#927543}
+.quote-text{position:relative;z-index:1;margin:9px 0 8px;color:#20372a;font-family:Georgia,serif;font-size:clamp(19px,4.8vw,24px);line-height:1.25;font-weight:700;letter-spacing:-.35px}
+.quote-sign{font-size:10px;color:#778075;font-weight:800;letter-spacing:.6px}
+.quote-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;position:relative;z-index:1}
+.quote-next{border:1px solid #d8c89f;background:#fffaf0;color:#5d4b2c;border-radius:999px;padding:8px 12px;font-size:10px;font-weight:900}
+.discipline-code{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 16px}
+.discipline-item{padding:11px 8px;text-align:center;border-radius:13px;background:#172b20;color:#f7f4e9;border:1px solid rgba(214,189,128,.28)}
+.discipline-item strong{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#dfc78e}
+.discipline-item small{display:block;margin-top:4px;font-size:9px;line-height:1.4;color:#d7dfd7}
+
+
+/* Performance report — editorial, disciplined premium dashboard */
+.report-hero{position:relative;overflow:hidden;margin:3px 0 23px;padding:23px 21px 19px;border-radius:23px;color:#f7f3e8;background:radial-gradient(circle at 92% 5%,rgba(202,174,111,.22),transparent 31%),linear-gradient(135deg,#101d18 0%,#1d382a 58%,#263d2d 100%);box-shadow:0 16px 34px rgba(13,34,23,.17)}
+.report-hero:after{content:"FM";position:absolute;right:-8px;top:14px;font-size:116px;line-height:1;font-weight:950;letter-spacing:-12px;color:rgba(255,255,255,.045);pointer-events:none}
+.report-kicker,.report-overline{font-size:9px;letter-spacing:1.7px;font-weight:950;color:#c9ad70;text-transform:uppercase}
+.report-hero-title{position:relative;z-index:1;margin:17px 0 8px;font-size:clamp(36px,10vw,53px);line-height:.91;letter-spacing:-2.4px;font-weight:950}.report-hero-title em{font-family:Georgia,serif;font-weight:500;color:#d9c18e;letter-spacing:-1.5px}
+.report-hero p{position:relative;z-index:1;max-width:390px;margin:13px 0 18px;color:#d6dfd8;font-size:12px;line-height:1.65}
+.report-motto{position:relative;z-index:1;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-top:13px;border-top:1px solid rgba(255,255,255,.16);font-size:8px;letter-spacing:.8px;color:#f1e8d3}.report-motto span{color:#d6b977;font-weight:900}.report-motto strong{font-size:8px}.report-motto i{width:13px;height:1px;background:#8d9c8f;opacity:.7}
+.report-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.report-heading h2{font-size:24px;letter-spacing:-.8px;margin:4px 0 2px}.report-seal{width:47px;height:47px;flex:0 0 47px;border:1px solid #d9c99e;border-radius:50%;display:grid;place-content:center;text-align:center;color:#9a7c3e;font-weight:950;font-size:13px;line-height:1.05;background:linear-gradient(145deg,#fff,#f4efdf)}.report-seal small{font-size:7px;letter-spacing:1.4px}
+.report-filters{margin:5px 0 10px}.report-filters .filter{padding:9px 17px;border-radius:10px}.report-primary{padding:17px 16px 13px;border-radius:19px;background:linear-gradient(145deg,#fff 0%,#f9fbf7 100%);border-color:#dce6dc;box-shadow:0 9px 24px rgba(20,44,30,.07)}
+.report-period{display:flex;align-items:center;gap:7px;color:#60734d;font-size:9px;font-weight:950;letter-spacing:1.35px}.report-dot{width:7px;height:7px;border-radius:50%;background:#a2c94e;box-shadow:0 0 0 4px #eef5df}.report-live{margin-left:auto;padding:5px 7px;border-radius:5px;background:#edf3e9;color:#627454;font-size:7px;letter-spacing:1px}
+.report-main-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:17px 0 15px}.report-main-stat{min-width:0;padding:12px 10px;border-radius:13px;background:#f3f6f1;border:1px solid #e8eee6}.report-main-stat .num{font-size:clamp(24px,7vw,35px);font-weight:950;letter-spacing:-1.5px;color:#17271e;line-height:1}.report-main-stat .lbl{font-size:8px;letter-spacing:.9px;font-weight:850;color:#778178;margin-top:7px}.report-footer-line{display:flex;justify-content:space-between;align-items:center;padding-top:11px;border-top:1px solid #e7ece5;color:#8a987e;font-size:8px;font-weight:900;letter-spacing:1px}.report-footer-line span:last-child{color:#b89b5e;font-size:14px}
+.report-distance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 24px}.report-distance-card,.report-photo-card{min-width:0;min-height:142px;padding:12px 10px;border-radius:16px;border:1px solid #e1e8df;background:#fff;box-shadow:0 6px 17px rgba(20,44,30,.045)}.report-distance-card.run{background:linear-gradient(150deg,#f4f8e9,#fff 70%);border-color:#e1ebd0}.report-distance-card.cycle{background:linear-gradient(150deg,#edf4f0,#fff 70%)}.report-photo-card{background:linear-gradient(150deg,#f6f0e3,#fff 75%);border-color:#eee5d2}.report-card-icon{font-size:18px;margin-bottom:9px}.report-distance-label{font-size:7px;line-height:1.35;letter-spacing:.8px;font-weight:950;color:#788276;min-height:20px}.report-distance-value{display:flex;align-items:baseline;gap:4px;margin-top:4px;font-size:clamp(23px,7vw,32px);font-weight:950;letter-spacing:-1.2px;color:#1a2a20;white-space:nowrap}.report-distance-value small{font-size:9px;letter-spacing:.6px;color:#7d897e}.report-card-foot{font-size:7px;letter-spacing:.75px;color:#9aa397;font-weight:850;margin-top:9px;line-height:1.3}
+.report-breakdown-section{margin-top:22px}.report-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.report-section-head h2{font-size:22px;margin:4px 0 2px;letter-spacing:-.7px}.report-section-mark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:#f0eadb;color:#a98b4e;font-size:18px}.report-breakdown-section .day{border-radius:15px;border-color:#e2e9e1;box-shadow:0 4px 13px rgba(20,44,30,.035)}
+.report-manifesto{display:flex;gap:12px;margin:20px 0 12px;padding:16px;border-radius:17px;background:#172d21;color:#f7f3e8;box-shadow:0 9px 20px rgba(17,42,27,.1)}.report-manifesto-mark{font-family:Georgia,serif;font-size:48px;line-height:.8;color:#d3b979}.report-manifesto .report-overline{color:#d3b979}.report-manifesto p{font-family:Georgia,serif;font-size:15px;line-height:1.55;margin:7px 0 10px;color:#f3f0e7}.report-manifesto span{font-size:8px;letter-spacing:1.2px;color:#b9c7bb;font-weight:900}
+@media(max-width:380px){.report-hero{padding:19px 16px}.report-motto{gap:5px}.report-motto strong{font-size:7px}.report-distance-grid{gap:6px}.report-distance-card,.report-photo-card{padding:10px 8px;min-height:135px}.report-distance-label{font-size:6.5px}}
+
 </style>
 </head>
 <body>
@@ -120,13 +183,19 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  <div class="hero-meta"><span class="chip">🏃 Running</span><span class="chip">💪 Strength</span><span class="chip">🚴 Cycling</span><span class="chip">💃 Zumba</span><span class="chip">🏆 22 Fitness Challenges</span></div>
 </header>
 <nav class="nav" id="nav">
- <button class="active" data-page="home">Home</button><button data-page="log">Run diary</button><button data-page="gym">Gym diary</button><button data-page="cycling">Cycling diary</button><button data-page="zumba">Zumba diary</button><button data-page="todos">✓ To-Do List</button><button data-page="challenges">22 Challenges</button><button data-page="achievements">🏅 Achievements</button><button data-page="profile">👤 Profile</button><button data-page="moments">📸 Moments</button><button data-page="reports">📊 Reports</button><button data-page="music">🎵 Music Playlist</button><button data-page="videos">🎬 Video Proof</button><button data-page="settings">Settings</button>
+ <button class="active" data-page="home">Home</button><button data-page="log">Run diary</button><button data-page="gym">Gym diary</button><button data-page="cycling">Cycling diary</button><button data-page="zumba">Zumba diary</button><button data-page="todos">✓ To-Do List</button><button data-page="challenges">22 Challenges</button><button data-page="achievements">🏅 Achievements</button><button data-page="profile">👤 Profile</button><button data-page="moments">📸 Moments</button><button data-page="music">🎵 Music Playlist</button><button data-page="videos">🎬 Video Proof</button><button data-page="settings">Settings</button>
 </nav>
 <main>
 <section class="page active" id="page-home">
- <div class="stats"><div class="stat"><div class="num" id="runCount">0</div><div class="lbl">RUN SESSIONS</div></div><div class="stat"><div class="num" id="gymCount">0</div><div class="lbl">GYM SESSIONS</div></div><div class="stat"><div class="num" id="cyclingCount">0</div><div class="lbl">CYCLING</div></div><div class="stat"><div class="num" id="zumbaCount">0</div><div class="lbl">ZUMBA</div></div></div><div class="card"><div class="section-head"><div><h2 id="challengeHomeCount">0/22 challenges completed</h2><div class="sub">22 challenges across Running, Gym, Cycling and Zumba.</div></div></div><div class="track"><div class="fill" id="homeChallengeFill"></div></div></div>
- <section class="section"><div class="section-head"><div><h2>Your fitness journey</h2><div class="sub">Run, lift and build consistency—one session at a time.</div></div></div><div class="card"><div class="tip">🏃 Record your distance, time and effort in Run Diary.</div><div class="tip">💪 Track your workouts and exercises in Gym Diary.</div><div class="tip">🚴 Record cycling rides and 💃 Zumba sessions in their own diaries.</div><div class="tip">🏆 Choose from 22 fitness challenges across running, gym, cycling and Zumba.</div><div class="tip">👤 Get your own unique Member ID in Member Profile.</div><div class="tip">📸 Attach multiple photos to each activity and save race memories in Events & Moments.</div><div class="tip">🏅 Earn 10 points for every saved activity and see your total in Achievements.</div><div class="tip">✓ Keep your progress backed up from Settings.</div></div></section>
- <section class="section"><div class="section-head"><div><h2>Training reminders</h2></div></div><div class="card"><div class="tip">✓ Warm up for 5–10 minutes before exercise.</div><div class="tip">✓ Balance hard sessions with easy days and recovery.</div><div class="tip">✓ Increase running distance and workout loads gradually.</div><div class="tip">⚠ Stop if pain changes your movement. Seek urgent help for chest pain, fainting or severe unusual breathlessness.</div></div></section>
+ <div class="home-intro"><div class="home-kicker">YOUR FITNESS · YOUR JOURNEY</div><h2>Stronger every day.<br>One session at a time.</h2><p>Welcome to your personal space for movement, progress and memorable milestones. Keep showing up — your journey is built one day at a time.</p><div class="home-cta"><button data-page="log">＋ Log an activity</button></div></div>
+ <div class="home-quote" aria-live="polite"><img class="quote-art" id="homeQuoteArt" alt="Motivational fitness artwork"><div class="quote-label">✦ THE DAILY STANDARD · DISCIPLINE OVER MOOD</div><div class="quote-text" id="homeQuoteText">Show up when it is easy. Show up when it is hard. That is how discipline is built.</div><div class="quote-sign" id="homeQuoteSign">FIT MILES &amp; MUSCLE · DAILY MINDSET</div><div class="quote-actions"><span class="sub" style="margin:0;color:#887b61">A reminder for the work ahead.</span><button class="quote-next" id="nextHomeQuote" type="button">Next reminder ↗</button></div></div>
+ <div class="discipline-code"><div class="discipline-item"><strong>Consistency</strong><small>Keep the promise.</small></div><div class="discipline-item"><strong>Discipline</strong><small>Do the work.</small></div><div class="discipline-item"><strong>Recovery</strong><small>Respect the process.</small></div></div>
+ <div class="home-section-label">Your activity overview</div>
+ <div class="stats"><div class="stat"><div class="num" id="runCount">0</div><div class="lbl">🏃 RUN SESSIONS</div></div><div class="stat"><div class="num" id="gymCount">0</div><div class="lbl">💪 GYM SESSIONS</div></div><div class="stat"><div class="num" id="cyclingCount">0</div><div class="lbl">🚴 CYCLING</div></div><div class="stat"><div class="num" id="zumbaCount">0</div><div class="lbl">💃 ZUMBA</div></div></div>
+ <div class="home-challenge-card"><div class="section-head"><div><div class="home-kicker" style="color:#8b7444;margin-bottom:6px">MILESTONES</div><h2 id="challengeHomeCount">0/22 challenges completed</h2><div class="sub">22 challenges across Running, Gym, Cycling and Zumba.</div></div><span style="font-size:27px">🏆</span></div><div class="track"><div class="fill" id="homeChallengeFill"></div></div></div>
+ <div class="home-section-label">Explore your space</div>
+ <div class="home-shortcuts"><button class="home-shortcut" data-page="gym"><span class="shortcut-icon">💪</span><span><strong>Strength studio</strong><small>Gym diary & sessions</small></span></button><button class="home-shortcut" data-page="challenges"><span class="shortcut-icon">🏆</span><span><strong>Challenges</strong><small>22 goals to explore</small></span></button><button class="home-shortcut" data-page="moments"><span class="shortcut-icon">📸</span><span><strong>Moments</strong><small>Keep your memories</small></span></button><button class="home-shortcut" data-page="music"><span class="shortcut-icon">🎵</span><span><strong>Music room</strong><small>Your workout playlists</small></span></button><button class="home-shortcut" data-page="videos"><span class="shortcut-icon">🎬</span><span><strong>Video proof</strong><small>Save activity clips</small></span></button><button class="home-shortcut" data-page="profile"><span class="shortcut-icon">👤</span><span><strong>My profile</strong><small>Your fitness identity</small></span></button></div>
+ <section class="section"><div class="section-head"><div><h2>Small habits. Lasting progress.</h2><div class="sub">A few reminders to keep your training balanced.</div></div></div><div class="home-guidance"><div class="tip">✦ Warm up before each workout and cool down afterwards.</div><div class="tip">✦ Balance harder sessions with easy days and recovery.</div><div class="tip">✦ Increase running distance and workout loads gradually.</div><div class="tip">✦ Back up your activity records and memories regularly.</div><div class="tip">⚠ Stop if pain changes your movement. Seek urgent help for chest pain, fainting or severe unusual breathlessness.</div></div></section>
 </section>
 <section class="page" id="page-tracker">
  <div class="section-head"><div><h2>GPS Run Tracker</h2><div class="sub">Track your outdoor run with live GPS distance, time and pace.</div></div></div>
@@ -243,31 +312,50 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  <p class="smallprint">Activity points: 10 for each saved Run, Gym, Cycling or Zumba diary entry. Challenges are manually marked complete and do not award points. Editing an entry does not award points again; deleting an activity removes its activity points.</p>
 </section>
 <section class="page" id="page-profile">
- <div class="section-head"><div><h2>Member profile</h2><div class="sub">Your identity and fitness journey in FIT MILES & MUSCLE.</div></div></div>
- <div class="card">
-  <div class="row" style="align-items:center;gap:14px">
-   <div style="width:64px;height:64px;border-radius:50%;background:#eaf5d8;display:grid;place-items:center;font-size:30px">👤</div>
-   <div><div class="eyebrow">FIT MILES & MUSCLE MEMBER</div><div class="daytitle" id="profileDisplayName">Fitness Member</div><div class="daynote" id="profileDisplayId">FMM-XXXXXXXX</div></div>
+ <div class="section-head"><div><h2>Member profile</h2><div class="sub">Your identity. Your standards. Your progress.</div></div><details class="todo-menu"><summary aria-label="Member profile options">⋮</summary><div class="todo-menu-options"><button type="button" id="openMemberIdentity">✏️ Build your member identity</button></div></details></div>
+ <div class="profile-hero" style="background:linear-gradient(135deg,#101d18 0%,#203b2b 62%,#314a35 100%);color:#fff;border-radius:24px;padding:20px;position:relative;overflow:hidden;box-shadow:0 14px 32px rgba(16,35,24,.16)">
+  <div style="position:absolute;right:-12px;bottom:-36px;font-size:112px;font-weight:950;color:rgba(255,255,255,.045);pointer-events:none">FMM</div>
+  <div style="font-size:10px;letter-spacing:2px;font-weight:900;color:#d5f36b">✦ FIT MILES &amp; MUSCLE · MEMBER CARD</div>
+  <div style="display:flex;align-items:center;gap:14px;margin:18px 0 12px;position:relative">
+   <div id="profileAvatar" style="width:68px;height:68px;flex:0 0 68px;border-radius:21px;background:linear-gradient(145deg,#d5f36b,#a8c75b);color:#14251e;display:grid;place-items:center;font-size:29px;font-weight:950;border:2px solid rgba(255,255,255,.35);overflow:hidden">F</div>
+   <div style="min-width:0"><div style="font-size:22px;font-weight:950;letter-spacing:-.7px" id="profileDisplayName">Fitness Member</div><div id="profileDisplayId" style="font-size:11px;color:#d4dfd7;margin-top:4px;letter-spacing:1px">FMM-XXXXXXXX</div><div id="profileDisplayFocus" style="font-size:10px;color:#d5f36b;font-weight:850;letter-spacing:1px;margin-top:7px">FITNESS JOURNEY</div></div>
   </div>
-  <div class="field" style="margin-top:16px"><label for="profileName">YOUR NAME</label><input id="profileName" maxlength="50" placeholder="Enter your name"></div>
-  <div class="field"><label>UNIQUE MEMBER ID</label><input id="profileId" readonly></div>
-  <button class="btn full" id="saveProfile">Save profile</button>
-  <p class="sub">Your member ID is generated once and stays with this app on this device. This version stores profiles locally; global accounts and cross-device member IDs need a secure online account system.</p>
+  <div id="profileDisplayMotto" style="position:relative;border-top:1px solid rgba(255,255,255,.16);padding-top:12px;font-size:13px;line-height:1.5;color:#eef4ef;font-style:italic">“Discipline over mood. Progress over perfection.”</div>
  </div>
- <section class="section"><div class="section-head"><div><h2>Your fitness summary</h2><div class="sub">Your activity and achievement totals.</div></div></div>
-  <div class="stats">
-   <div class="stat"><div class="num" id="profilePoints">0</div><div class="lbl">POINTS</div></div>
-   <div class="stat"><div class="num" id="profileChallenges">0/22</div><div class="lbl">CHALLENGES</div></div>
-   <div class="stat"><div class="num" id="profileRuns">0</div><div class="lbl">RUNS</div></div>
-   <div class="stat"><div class="num" id="profileGym">0</div><div class="lbl">GYM</div></div>
-  </div>
-  <div class="stats">
-   <div class="stat"><div class="num" id="profileCycling">0</div><div class="lbl">CYCLING</div></div>
-   <div class="stat"><div class="num" id="profileZumba">0</div><div class="lbl">ZUMBA</div></div>
-   <div class="stat"><div class="num" id="profileMoments">0</div><div class="lbl">MOMENTS</div></div>
-   <div class="stat"><div class="num" id="profileLevel">Starter</div><div class="lbl">LEVEL</div></div>
+ <section class="section" id="memberIdentitySection" style="display:none"><div class="section-head"><div><h2>Build your member identity</h2><div class="sub">Make this profile yours. Changes are saved on this device.</div></div></div>
+  <div class="card">
+   <div class="field"><label for="profilePhotoInput">DISPLAY PHOTO</label><input id="profilePhotoInput" type="file" accept="image/*"><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="btn" type="button" id="removeProfilePhoto">Remove photo</button><small class="sub">Choose a photo from your phone. It appears on your member card.</small></div></div>
+   <div class="field"><label for="profileName">DISPLAY NAME</label><input id="profileName" maxlength="50" placeholder="Enter your name"></div>
+   <div class="field"><label for="profileFocus">PRIMARY FITNESS FOCUS</label><select id="profileFocus"><option>All-round fitness</option><option>Running & endurance</option><option>Strength & muscle</option><option>Cycling fitness</option><option>Dance & movement</option><option>Consistency & discipline</option></select></div>
+   <div class="field"><label for="profileMotto">YOUR PERSONAL MOTTO</label><input id="profileMotto" maxlength="100" placeholder="e.g. Show up. Do the work. Repeat."></div>
+   <div class="field"><label>UNIQUE MEMBER ID</label><input id="profileId" readonly></div>
+   <button class="btn full" id="saveProfile">Save member profile</button>
+   <p class="sub">Your member ID is generated for this app installation. Profiles are stored locally; there are no global accounts or cross-device IDs in this version.</p>
   </div>
  </section>
+ <section class="section"><div class="section-head"><div><h2>Your fitness at a glance</h2><div class="sub">A snapshot of the work you've logged so far.</div></div></div>
+  <div class="stats">
+   <div class="stat"><div class="num" id="profilePoints">0</div><div class="lbl">FITNESS POINTS</div></div>
+   <div class="stat"><div class="num" id="profileChallenges">0/22</div><div class="lbl">CHALLENGES DONE</div></div>
+   <div class="stat"><div class="num" id="profileSessions">0</div><div class="lbl">TOTAL SESSIONS</div></div>
+   <div class="stat"><div class="num" id="profileLevel">Starter</div><div class="lbl">MEMBER LEVEL</div></div>
+  </div>
+  <div class="stats">
+   <div class="stat"><div class="num" id="profileRunKm">0</div><div class="lbl">RUN DISTANCE · KM</div></div>
+   <div class="stat"><div class="num" id="profileCycleKm">0</div><div class="lbl">CYCLE DISTANCE · KM</div></div>
+   <div class="stat"><div class="num" id="profileMinutes">0</div><div class="lbl">WORKOUT MINUTES</div></div>
+   <div class="stat"><div class="num" id="profileMedia">0</div><div class="lbl">MEMORIES & MEDIA</div></div>
+  </div>
+ </section>
+ <section class="section"><div class="section-head"><div><h2>Activity record</h2><div class="sub">Your saved sessions across every discipline.</div></div></div>
+  <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+   <div><div class="eyebrow">🏃 RUNNING</div><div class="daytitle" style="font-size:23px" id="profileRuns">0</div><div class="sub">Saved sessions</div></div>
+   <div><div class="eyebrow">💪 GYM</div><div class="daytitle" style="font-size:23px" id="profileGym">0</div><div class="sub">Saved sessions</div></div>
+   <div><div class="eyebrow">🚴 CYCLING</div><div class="daytitle" style="font-size:23px" id="profileCycling">0</div><div class="sub">Saved sessions</div></div>
+   <div><div class="eyebrow">💃 ZUMBA</div><div class="daytitle" style="font-size:23px" id="profileZumba">0</div><div class="sub">Saved sessions</div></div>
+  </div>
+ </section>
+ <div class="today" style="margin-top:18px"><div class="eyebrow">THE MEMBER STANDARD</div><h3>Consistency is your signature.</h3><p>Your profile is more than a number. Every saved session is proof that you made time for the work. Keep showing up, recover well, and let the record speak.</p></div>
 </section>
 <section class="page" id="page-moments">
  <div class="section-head"><div><h2>Events & moments</h2><div class="sub">Save photos and memories from your races, workouts and classes.</div></div></div>
@@ -288,14 +376,7 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 
  <p class="smallprint">Photos and memories are saved in this browser on this device. Export a backup from Settings before clearing browser data or changing phones.</p>
 </section>
-<section class="page" id="page-reports">
- <div class="section-head"><div><h2>Weekly & Monthly Reports</h2><div class="sub">A summary of your saved Running, Gym, Cycling and Zumba sessions.</div></div></div>
- <div class="filters" id="reportFilters"><button class="filter active" data-report="week">This week</button><button class="filter" data-report="month">This month</button></div>
- <div class="card"><div class="eyebrow" id="reportPeriodLabel">LAST 7 DAYS</div><div class="stats"><div class="stat"><div class="num" id="reportSessions">0</div><div class="lbl">SESSIONS</div></div><div class="stat"><div class="num" id="reportActiveDays">0</div><div class="lbl">ACTIVE DAYS</div></div><div class="stat"><div class="num" id="reportMinutes">0</div><div class="lbl">TOTAL MINUTES</div></div></div></div>
- <div class="stats"><div class="stat"><div class="num" id="reportRunKm">0.0</div><div class="lbl">RUN KM</div></div><div class="stat"><div class="num" id="reportCycleKm">0.0</div><div class="lbl">CYCLING KM</div></div><div class="stat"><div class="num" id="reportPhotos">0</div><div class="lbl">PHOTOS SAVED</div></div></div>
- <section class="section"><div class="section-head"><div><h2>Activity breakdown</h2><div class="sub">Session count and recorded time by activity.</div></div></div><div class="days" id="reportBreakdown"></div></section>
- <p class="smallprint">Reports use the dates and details saved in your diaries. Running time is included when entered as minutes:seconds or hours:minutes:seconds. Missing durations are not estimated. Weekly report covers the last 7 calendar days including today; monthly report covers the current calendar month.</p>
-</section>
+
 <section class="page" id="page-music">
  <div class="section-head"><div><h2>🎵 Music Playlist</h2><div class="sub">Keep your workout songs and playlists together. Add streaming links or your own audio files.</div></div></div>
  <div class="card" style="background:linear-gradient(135deg,#14251e,#294535);color:#fff;border:0"><div class="eyebrow" style="color:#d5f36b">YOUR TRAINING SOUNDTRACK</div><h2 style="font-size:24px;margin:8px 0">Find your rhythm.</h2><p style="font-size:12px;color:#d5dfd8;line-height:1.6;margin:0">Save songs for Running, Gym, Cycling and Zumba. Streaming links open in their service; uploaded audio plays here.</p></div>
@@ -322,7 +403,8 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
  <div class="section"><div class="section-head"><div><h2>Add activity video</h2><div class="sub">Choose a video and give it a name.</div></div></div><div class="card">
   <div class="field"><label for="videoTitle">VIDEO / ACTIVITY NAME</label><input id="videoTitle" maxlength="80" placeholder="e.g. 5 km morning run"></div>
   <div class="formgrid"><div class="field"><label for="videoCategory">ACTIVITY</label><select id="videoCategory"><option>Running</option><option>Gym</option><option>Cycling</option><option>Zumba</option><option>Other</option></select></div><div class="field"><label for="videoDate">DATE</label><input id="videoDate" type="date"></div></div>
-  <div class="field"><label for="videoFile">UPLOAD VIDEO</label><input id="videoFile" type="file" accept="video/*"><div class="sub">Maximum 10 videos saved in total. Each video can be up to 20 MB. Short clips are recommended to save device storage.</div></div>
+  <div class="field"><label for="videoFile">UPLOAD VIDEO (OPTIONAL)</label><input id="videoFile" type="file" accept="video/*"><div class="sub">Optional: upload a video file (up to 20 MB), or add a video link below. You can use either one.</div></div>
+  <div class="field"><label for="videoLink">VIDEO LINK (OPTIONAL)</label><input id="videoLink" type="url" inputmode="url" placeholder="https://youtu.be/... or video URL"><div class="sub">Paste a YouTube, Instagram, or direct video link. Leave this blank if you upload a file.</div></div>
   <button class="btn full" id="saveVideo">＋ Save video</button><div class="sub" id="videoFormHint">Videos are stored on this device in this browser, not online.</div>
  </div></div>
  <p class="smallprint">Video storage uses your browser's local device storage. Export a backup before changing phones or clearing browser data. Large video files can use storage quickly; keep the clips short.</p>
@@ -340,7 +422,7 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f7f8f6 260px);letter-spacing:.
 </main>
 <p class="smallprint">FIT MILES & MUSCLE · FITNESS COMPANION 4.0<br>Training guide only. Adapt the plan to your fitness and recovery; seek medical advice for concerning symptoms.</p>
 </div>
-<div class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="log"><span>▤</span>Run diary</button><button data-page="gym"><span>💪</span>Gym</button><button data-page="challenges"><span>🏆</span>Challenges</button><button data-page="achievements"><span>🏅</span>Achievements</button><button data-page="profile"><span>👤</span>Profile</button><button data-page="moments"><span>📸</span>Moments</button><button data-page="reports"><span>📊</span>Reports</button><button data-page="music"><span>🎵</span>Music</button><button data-page="videos"><span>🎬</span>Videos</button></div>
+<div class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="log"><span>▤</span>Run diary</button><button data-page="gym"><span>💪</span>Gym</button><button data-page="challenges"><span>🏆</span>Challenges</button><button data-page="achievements"><span>🏅</span>Achievements</button><button data-page="profile"><span>👤</span>Profile</button><button data-page="moments"><span>📸</span>Moments</button><button data-page="music"><span>🎵</span>Music</button><button data-page="videos"><span>🎬</span>Videos</button></div>
 <div class="toast" id="toast"></div>
 <script>
 const KEY="fit_miles_muscle_road21k_v2";
@@ -352,14 +434,26 @@ Object.keys(state.logs||{}).forEach(date=>{const value=state.logs[date];if(value
 if(state.challengeSetVersion!==4){state.challengeDone=[];state.challengeCompletions=state.challengeCompletions||{};state.challengeSetVersion=4;}
 state.challengeCompletions=state.challengeCompletions||{};
 state.profile=state.profile||{name:"",memberId:""};
-state.moments=state.moments||[];state.todos=state.todos||[];state.musicTracks=state.musicTracks||[];state.videoEntries=state.videoEntries||[];
+state.moments=state.moments||[];state.todos=state.todos||[];state.musicTracks=state.musicTracks||[];state.videoEntries=state.videoEntries||[];state.todos.forEach((t,i)=>{if(!t.id)t.id="todo-migrated-"+i+"-"+Date.now()});state.moments.forEach((m,i)=>{if(!m.id)m.id="moment-migrated-"+i+"-"+Date.now()});
 const momentCategoryMap={"Marathon":"Running events","Half Marathon":"Running events","Gym Event":"Gym events","Zumba Class":"Zumba events","Cycling Event":"Cycling events"};
 state.moments.forEach(m=>{if(momentCategoryMap[m.category])m.category=momentCategoryMap[m.category];else if(!["Running events","Gym events","Cycling events","Zumba events","Others"].includes(m.category))m.category="Others";});
 function makeMemberId(){const bytes=new Uint8Array(4);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<4;i++)bytes[i]=Math.floor(Math.random()*256);return "FMM-"+Array.from(bytes).map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase()}
 if(!state.profile.memberId)state.profile.memberId=makeMemberId();
 try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
 
-function persist(){localStorage.setItem(KEY,JSON.stringify(state));gpsRefresh();gpsDraw();renderDashboard();renderSavedLogs();if(typeof renderReports==="function"&&document.getElementById("page-reports"))renderReports();if(typeof renderChallenges==="function")renderChallenges();if(typeof renderAchievements==="function")renderAchievements();if(typeof renderProfile==="function")renderProfile()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));gpsRefresh();gpsDraw();renderDashboard();renderSavedLogs();if(typeof renderChallenges==="function")renderChallenges();if(typeof renderAchievements==="function")renderAchievements();if(typeof renderProfile==="function")renderProfile()}
+// Reorder saved items while preserving the current visible order and any active category filter.
+function moveSavedItem(collectionName,itemId,direction,reverseDisplay,filterFn,renderFn){
+ const arr=state[collectionName]||[];const visible=(reverseDisplay?arr.slice().reverse():arr.slice()).filter(filterFn||(()=>true));
+ const at=visible.findIndex(x=>x.id===itemId);const next=at+direction;if(at<0||next<0||next>=visible.length)return;
+ const a=arr.indexOf(visible[at]),b=arr.indexOf(visible[next]);if(a<0||b<0)return;
+ [arr[a],arr[b]]=[arr[b],arr[a]];state[collectionName]=arr;persist();renderFn();
+}
+function orderButtons(collectionName,itemId,reverseDisplay,filterFn,renderFn){
+ const visible=((state[collectionName]||[]).slice());if(reverseDisplay)visible.reverse();const filtered=visible.filter(filterFn||(()=>true));const i=filtered.findIndex(x=>x.id===itemId);
+ const wrap=document.createElement("div");wrap.className="saved-order-controls";wrap.innerHTML=`<button type="button" class="btn light" aria-label="Move up" title="Move up" ${i<=0?"disabled":""}>↑ Up</button><button type="button" class="btn light" aria-label="Move down" title="Move down" ${i<0||i===filtered.length-1?"disabled":""}>↓ Down</button>`;
+ const buttons=wrap.querySelectorAll("button");buttons[0].onclick=()=>moveSavedItem(collectionName,itemId,-1,reverseDisplay,filterFn,renderFn);buttons[1].onclick=()=>moveSavedItem(collectionName,itemId,1,reverseDisplay,filterFn,renderFn);return wrap;
+}
 function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display="none",2200)}
 async function compressActivityPhoto(file){if(!file.type.startsWith("image/"))throw Error("Choose image files only");return await new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=reject;r.onload=()=>{const im=new Image();im.onerror=reject;im.onload=()=>{const max=1100,scale=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.68))};im.src=r.result};r.readAsDataURL(file)})}
 async function selectedActivityPhotos(id){const input=document.getElementById(id),files=Array.from(input.files||[]);if(files.length>12)throw Error("Please select up to 12 photos per activity");const photos=[];for(const f of files)photos.push(await compressActivityPhoto(f));return photos}
@@ -386,7 +480,7 @@ function renderSavedLogs(){
   el.appendChild(node);
  });
 }
-function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="log")fillLog();if(page==="gym")renderGym();if(page==="cycling")renderActivityLogs("cycling");if(page==="zumba")renderActivityLogs("zumba");if(page==="todos")renderTodos();if(page==="challenges")renderChallenges();if(page==="achievements")renderAchievements();if(page==="profile")renderProfile();if(page==="moments")renderMoments();if(page==="reports")renderReports();if(page==="music")renderMusic();if(page==="videos")renderVideos();window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="log")fillLog();if(page==="gym")renderGym();if(page==="cycling")renderActivityLogs("cycling");if(page==="zumba")renderActivityLogs("zumba");if(page==="todos")renderTodos();if(page==="challenges")renderChallenges();if(page==="achievements")renderAchievements();if(page==="profile")renderProfile();if(page==="moments")renderMoments();if(page==="music")renderMusic();if(page==="videos")renderVideos();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 const logDay=document.getElementById("logDay");logDay.value=new Date().toISOString().slice(0,10);
 let editingRunIndex=-1;
@@ -422,9 +516,11 @@ function renderTodos(){
  state.todos.forEach((task,index)=>{
   const row=document.createElement("article");row.className="todo-row"+(task.done?" is-done":"");
   const dateText=task.createdAt?`Added ${task.createdAt}`:"";
-  row.innerHTML=`<input class="todo-check" type="checkbox" aria-label="Mark task complete" ${task.done?"checked":""}><div><div class="todo-title"></div><div class="todo-meta">${dateText}${task.done?" · Completed": " · Pending"}</div></div><details class="todo-menu"><summary aria-label="Task options">⋮</summary><div class="todo-menu-options"><button type="button" data-todo-action="edit">✏️ Edit</button><button type="button" data-todo-action="delete">🗑 Delete</button></div></details>`;
+  row.innerHTML=`<input class="todo-check" type="checkbox" aria-label="Mark task complete" ${task.done?"checked":""}><div><div class="todo-title"></div><div class="todo-meta">${dateText}${task.done?" · Completed": " · Pending"}</div></div><details class="todo-menu"><summary aria-label="Task options">⋮</summary><div class="todo-menu-options"><button type="button" data-todo-action="up" ${index===0?"disabled":""}>↑ Move up</button><button type="button" data-todo-action="down" ${index===state.todos.length-1?"disabled":""}>↓ Move down</button><button type="button" data-todo-action="edit">✏️ Edit</button><button type="button" data-todo-action="delete">🗑 Delete</button></div></details>`;
   row.querySelector(".todo-title").textContent=task.text;
   row.querySelector(".todo-check").addEventListener("change",e=>{state.todos[index].done=e.target.checked;persist();renderTodos()});
+  row.querySelector('[data-todo-action="up"]').addEventListener("click",()=>moveSavedItem("todos",task.id,-1,false,null,renderTodos));
+  row.querySelector('[data-todo-action="down"]').addEventListener("click",()=>moveSavedItem("todos",task.id,1,false,null,renderTodos));
   row.querySelector('[data-todo-action="edit"]').addEventListener("click",()=>{const next=prompt("Edit your task",task.text);if(next===null)return;const clean=next.trim();if(!clean){toast("Task cannot be empty");return}state.todos[index].text=clean;persist();renderTodos()});
   row.querySelector('[data-todo-action="delete"]').addEventListener("click",()=>{if(confirm("Delete this task?")){state.todos.splice(index,1);persist();renderTodos()}});
   row.querySelector(".todo-menu summary").addEventListener("click",e=>{document.querySelectorAll(".todo-menu[open]").forEach(d=>{if(d!==row.querySelector(".todo-menu"))d.removeAttribute("open")})});
@@ -574,23 +670,49 @@ function renderActivityLogs(kind){
 function renderProfile(){
  const p=state.profile||{name:"",memberId:""};const done=completedChallengeSet();
  const unlocked=challenges.filter(c=>done.has(c.id));
- const points=activityPointBreakdown().totalPoints;
- const level=points>=500?"Champion":points>=300?"Athlete":points>=150?"Rising Star":"Starter";
- document.getElementById("profileDisplayName").textContent=p.name||"Fitness Member";
- document.getElementById("profileDisplayId").textContent=p.memberId;
- document.getElementById("profileName").value=p.name||"";
- document.getElementById("profileId").value=p.memberId;
- document.getElementById("profilePoints").textContent=points.toLocaleString();
- document.getElementById("profileChallenges").textContent=unlocked.length+"/"+challenges.length;
- document.getElementById("profileRuns").textContent=Object.values(state.logs||{}).reduce((sum,value)=>sum+(Array.isArray(value)?value.filter(x=>x&&x.saved).length:(value&&value.saved?1:0)),0);
- document.getElementById("profileGym").textContent=(state.gymLogs||[]).length;
- document.getElementById("profileCycling").textContent=(state.cyclingLogs||[]).length;
- document.getElementById("profileZumba").textContent=(state.zumbaLogs||[]).length;
- document.getElementById("profileMoments").textContent=(state.moments||[]).length;
- document.getElementById("profileLevel").textContent=level;
+ const breakdown=activityPointBreakdown(),points=breakdown.totalPoints;
+ const level=points>=1000?"Legend":points>=500?"Champion":points>=300?"Athlete":points>=150?"Rising Star":"Starter";
+ const runEntries=Object.values(state.logs||{}).flatMap(value=>Array.isArray(value)?value.filter(x=>x&&x.saved):value&&value.saved?[value]:[]);
+ const gymEntries=state.gymLogs||[],cycleEntries=state.cyclingLogs||[],zumbaEntries=state.zumbaLogs||[];
+ const allEntries=[...runEntries,...gymEntries,...cycleEntries,...zumbaEntries];
+ const runKm=runEntries.reduce((sum,x)=>sum+Number(x.km||0),0),cycleKm=cycleEntries.reduce((sum,x)=>sum+Number(x.km||0),0);
+ const minutes=allEntries.reduce((sum,x)=>sum+Number(x.duration||x.time||0),0);
+ const activityPhotos=allEntries.reduce((sum,x)=>sum+(Array.isArray(x.photos)?x.photos.length:0),0);
+ const momentPhotos=(state.moments||[]).reduce((sum,x)=>sum+(x.photo?1:0)+(Array.isArray(x.photos)?x.photos.length:0),0);
+ const media=activityPhotos+momentPhotos+(state.musicTracks||[]).length+(state.videoEntries||[]).length;
+ const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+ setText("profileDisplayName",p.name||"Fitness Member");setText("profileDisplayId",p.memberId||"");
+ setText("profileDisplayFocus",(p.focus||"All-round fitness").toUpperCase());
+ setText("profileDisplayMotto",p.motto?"“"+p.motto+"”":"“Discipline over mood. Progress over perfection.”");
+ const avatar=document.getElementById("profileAvatar");if(avatar){if(p.photo){avatar.innerHTML="";const im=document.createElement("img");im.src=p.photo;im.alt="Member display photo";im.style.cssText="width:100%;height:100%;object-fit:cover";avatar.appendChild(im)}else avatar.textContent=(p.name||"F").trim().charAt(0).toUpperCase()}
+ document.getElementById("profileName").value=p.name||"";document.getElementById("profileId").value=p.memberId||"";
+ document.getElementById("profileFocus").value=p.focus||"All-round fitness";document.getElementById("profileMotto").value=p.motto||"";
+ setText("profilePoints",points.toLocaleString());setText("profileChallenges",unlocked.length+"/"+challenges.length);
+ setText("profileSessions",allEntries.length);setText("profileLevel",level);
+ setText("profileRunKm",runKm.toFixed(1));setText("profileCycleKm",cycleKm.toFixed(1));setText("profileMinutes",Math.round(minutes));setText("profileMedia",media);
+ setText("profileRuns",runEntries.length);setText("profileGym",gymEntries.length);setText("profileCycling",cycleEntries.length);setText("profileZumba",zumbaEntries.length);
 }
+
+document.getElementById("profilePhotoInput").onchange=async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){toast("Please choose an image file");e.target.value="";return}
+ if(file.size>12*1024*1024){toast("Choose an image smaller than 12 MB");e.target.value="";return}
+ try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const max=640,scale=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",0.78))};img.src=reader.result};reader.readAsDataURL(file)});
+ state.profile=state.profile||{};state.profile.photo=data;persist();renderProfile();toast("Display photo saved");
+ }catch(err){toast("Could not load this photo")}
+ e.target.value="";
+};
+document.getElementById("removeProfilePhoto").onclick=()=>{state.profile=state.profile||{};delete state.profile.photo;persist();renderProfile();toast("Display photo removed")};
+
+document.getElementById("openMemberIdentity").onclick=()=>{
+ const section=document.getElementById("memberIdentitySection");
+ section.style.display=section.style.display==="none"?"block":"none";
+ if(section.style.display==="block")section.scrollIntoView({behavior:"smooth",block:"start"});
+ const menu=document.querySelector("#page-profile .section-head .todo-menu");if(menu)menu.removeAttribute("open");
+};
+
 document.getElementById("saveProfile").onclick=()=>{
- state.profile=state.profile||{};state.profile.name=document.getElementById("profileName").value.trim();
+ state.profile=state.profile||{};state.profile.name=document.getElementById("profileName").value.trim();state.profile.focus=document.getElementById("profileFocus").value;state.profile.motto=document.getElementById("profileMotto").value.trim();
  persist();renderProfile();toast("Member profile saved");
 };
 
@@ -626,9 +748,14 @@ function renderMoments(){
   const meta=document.createElement("div");meta.className="daynote";meta.textContent=[item.category,item.date].filter(Boolean).join(" · ");
   const caption=document.createElement("p");caption.className="sub";caption.textContent=item.caption||"";
   info.append(title,meta);head.append(info);
-  const del=document.createElement("button");del.className="btn light";del.textContent="Delete";
-  del.onclick=()=>{if(confirm("Delete this event moment?")){state.moments=state.moments.filter(x=>x.id!==item.id);persist();renderMoments();toast("Moment deleted")}};
-  head.append(del);card.append(img,head,caption);el.append(card);
+  const actions=document.createElement("details");actions.className="todo-menu session-menu";actions.innerHTML='<summary aria-label="Moment options">⋮</summary><div class="todo-menu-options"><button type="button" data-moment-up>↑ Move up</button><button type="button" data-moment-down>↓ Move down</button><button type="button" data-moment-edit>✏️ Edit</button><button type="button" data-moment-delete>🗑 Delete</button></div>';
+  const visible=(state.moments||[]).slice().reverse().filter(m=>momentFilter==="All"||m.category===momentFilter),pos=visible.findIndex(m=>m.id===item.id);
+  actions.querySelector('[data-moment-up]').disabled=pos<=0;actions.querySelector('[data-moment-down]').disabled=pos===visible.length-1;
+  actions.querySelector('[data-moment-up]').onclick=()=>moveSavedItem("moments",item.id,-1,true,m=>momentFilter==="All"||m.category===momentFilter,renderMoments);
+  actions.querySelector('[data-moment-down]').onclick=()=>moveSavedItem("moments",item.id,1,true,m=>momentFilter==="All"||m.category===momentFilter,renderMoments);
+  actions.querySelector('[data-moment-edit]').onclick=()=>{const title=prompt("Edit memory title",item.title||"");if(title===null)return;const captionText=prompt("Edit memory notes",item.caption||"");if(captionText===null)return;const date=prompt("Edit date (YYYY-MM-DD)",item.date||"");if(date===null)return;item.title=title.trim()||item.title;item.caption=captionText.trim();item.date=date.trim();persist();renderMoments();toast("Moment updated")};
+  actions.querySelector('[data-moment-delete]').onclick=()=>{if(confirm("Delete this event moment?")){state.moments=state.moments.filter(x=>x.id!==item.id);persist();renderMoments();toast("Moment deleted")}};
+  head.append(actions);card.append(img,head,caption);el.append(card);
  });
 }
 document.getElementById("momentFilters").onclick=e=>{
@@ -648,24 +775,8 @@ document.getElementById("saveMoment").onclick=()=>{
   pendingMomentPhoto="";toast("Event moment saved");
  }catch(err){state.moments.pop();toast("Device storage is full. Export a backup or remove older photos.");}
 };
-let reportMode="week";
-document.getElementById("reportFilters").onclick=e=>{const b=e.target.closest("[data-report]");if(!b)return;reportMode=b.dataset.report;document.querySelectorAll("[data-report]").forEach(x=>x.classList.toggle("active",x===b));renderReports()};
-function reportMinutes(value){if(!value)return 0;const a=String(value).trim().split(":").map(Number);if(a.some(x=>!Number.isFinite(x)))return 0;if(a.length===3)return a[0]*60+a[1]+a[2]/60;if(a.length===2)return a[0]+a[1]/60;return Number(value)||0}
-function renderReports(){
- const today=localToday(),start=new Date(today+"T12:00:00");let from,to,label;
- if(reportMode==="week"){from=new Date(start);from.setDate(from.getDate()-6);to=today;label="LAST 7 DAYS"}
- else{from=new Date(start.getFullYear(),start.getMonth(),1,12);to=today;label=start.toLocaleDateString(undefined,{month:"long",year:"numeric"}).toUpperCase()}
- const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;const min=iso(from);
- const all=[];Object.entries(state.logs||{}).forEach(([date,v])=>(Array.isArray(v)?v:[v]).forEach(x=>{if(x&&x.saved)all.push({kind:"Running",date,km:Number(x.km)||0,minutes:reportMinutes(x.time),photos:x.photos||[]})}));
- (state.gymLogs||[]).forEach(x=>all.push({kind:"Gym",date:x.date,km:0,minutes:Number(x.duration)||0,photos:x.photos||[]}));
- (state.cyclingLogs||[]).forEach(x=>all.push({kind:"Cycling",date:x.date,km:Number(x.km)||0,minutes:Number(x.duration)||0,photos:x.photos||[]}));
- (state.zumbaLogs||[]).forEach(x=>all.push({kind:"Zumba",date:x.date,km:0,minutes:Number(x.duration)||0,photos:x.photos||[]}));
- const rows=all.filter(x=>x.date>=min&&x.date<=to),count=rows.length,days=new Set(rows.map(x=>x.date)).size,totalMin=rows.reduce((a,x)=>a+x.minutes,0),runKm=rows.filter(x=>x.kind==="Running").reduce((a,x)=>a+x.km,0),cycleKm=rows.filter(x=>x.kind==="Cycling").reduce((a,x)=>a+x.km,0),photos=rows.reduce((a,x)=>a+x.photos.length,0);
- document.getElementById("reportPeriodLabel").textContent=label;document.getElementById("reportSessions").textContent=count;document.getElementById("reportActiveDays").textContent=days;document.getElementById("reportMinutes").textContent=Math.round(totalMin);document.getElementById("reportRunKm").textContent=runKm.toFixed(1);document.getElementById("reportCycleKm").textContent=cycleKm.toFixed(1);document.getElementById("reportPhotos").textContent=photos;
- const el=document.getElementById("reportBreakdown");el.innerHTML="";["Running","Gym","Cycling","Zumba"].forEach((kind,i)=>{const r=rows.filter(x=>x.kind===kind),km=r.reduce((a,x)=>a+x.km,0),mins=r.reduce((a,x)=>a+x.minutes,0),icons=["🏃","💪","🚴","💃"];const n=document.createElement("article");n.className="day";n.innerHTML=`<div class="daynum">${icons[i]}</div><div><div class="daytitle">${kind}</div><div class="daynote">${r.length} sessions · ${Math.round(mins)} minutes${kind==="Running"||kind==="Cycling"?` · ${km.toFixed(1)} km`:""}</div></div>`;el.appendChild(n)});
-}
 let editingMusicId=null,musicFilter="All activities";
-function renderMusic(){const el=document.getElementById("musicList");if(!el)return;el.innerHTML="";const all=state.musicTracks||[];document.getElementById("musicCount").textContent=`${all.length} song${all.length===1?"":"s"} saved`;const items=all.filter(t=>musicFilter==="All activities"||t.category===musicFilter);if(!items.length){el.innerHTML='<div class="card sub">No songs in this playlist yet. Add a song or choose another activity filter.</div>';return}items.slice().reverse().forEach(t=>{const n=document.createElement("article");n.className="day session-memory-card music-card";const icon={Running:"🏃",Gym:"💪",Cycling:"🚴",Zumba:"💃",Other:"🎧"}[t.category]||"🎵";n.innerHTML=`<div class="daynum">${icon}</div><div class="session-main"><div class="session-title-row"><div class="daytitle"></div><span class="session-date"></span></div><div class="session-metrics"><span class="metric-pill">🎼 ${t.category}</span>${t.artist?`<span class="metric-pill">👤 ${escapeMusicText(t.artist)}</span>`:""}</div><div class="music-play-area"></div></div><details class="todo-menu session-menu"><summary aria-label="Song options">⋮</summary><div class="todo-menu-options"><button type="button" data-music-edit>✏️ Edit</button><button type="button" data-music-delete>🗑 Delete</button></div></details>`;n.querySelector(".daytitle").textContent=t.title;n.querySelector(".session-date").textContent=t.audio?"🎧 Uploaded audio":"🔗 Streaming link";const area=n.querySelector(".music-play-area");if(t.audio){const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=t.audio;a.style="width:100%;max-width:100%;margin-top:8px";area.appendChild(a)}if(t.url){const u=document.createElement("a");u.href=t.url;u.target="_blank";u.rel="noopener noreferrer";u.className="btn light";u.style="display:inline-block;text-decoration:none;margin-top:8px";u.textContent="▶ Open song / playlist";area.appendChild(u)}n.querySelector("[data-music-edit]").onclick=()=>editMusic(t.id);n.querySelector("[data-music-delete]").onclick=()=>{if(confirm(`Delete “${t.title}” from your playlist?`)){state.musicTracks=state.musicTracks.filter(x=>x.id!==t.id);persist();renderMusic();toast("Song deleted")}};el.appendChild(n)})}
+function renderMusic(){const el=document.getElementById("musicList");if(!el)return;el.innerHTML="";const all=state.musicTracks||[];document.getElementById("musicCount").textContent=`${all.length} song${all.length===1?"":"s"} saved`;const items=all.filter(t=>musicFilter==="All activities"||t.category===musicFilter);if(!items.length){el.innerHTML='<div class="card sub">No songs in this playlist yet. Add a song or choose another activity filter.</div>';return}items.slice().reverse().forEach(t=>{const n=document.createElement("article");n.className="day session-memory-card music-card";const icon={Running:"🏃",Gym:"💪",Cycling:"🚴",Zumba:"💃",Other:"🎧"}[t.category]||"🎵";n.innerHTML=`<div class="daynum">${icon}</div><div class="session-main"><div class="session-title-row"><div class="daytitle"></div><span class="session-date"></span></div><div class="session-metrics"><span class="metric-pill">🎼 ${t.category}</span>${t.artist?`<span class="metric-pill">👤 ${escapeMusicText(t.artist)}</span>`:""}</div><div class="music-play-area"></div></div><details class="todo-menu session-menu"><summary aria-label="Song options">⋮</summary><div class="todo-menu-options"><button type="button" data-music-up>↑ Move up</button><button type="button" data-music-down>↓ Move down</button><button type="button" data-music-edit>✏️ Edit</button><button type="button" data-music-delete>🗑 Delete</button></div></details>`;n.querySelector(".daytitle").textContent=t.title;n.querySelector(".session-date").textContent=t.audio?"🎧 Uploaded audio":"🔗 Streaming link";const area=n.querySelector(".music-play-area");if(t.audio){const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=t.audio;a.style="width:100%;max-width:100%;margin-top:8px";area.appendChild(a)}if(t.url){const u=document.createElement("a");u.href=t.url;u.target="_blank";u.rel="noopener noreferrer";u.className="btn light";u.style="display:inline-block;text-decoration:none;margin-top:8px";u.textContent="▶ Open song / playlist";area.appendChild(u)}const musicVisible=all.slice().reverse().filter(x=>musicFilter==="All activities"||x.category===musicFilter),musicPos=musicVisible.findIndex(x=>x.id===t.id);n.querySelector("[data-music-up]").disabled=musicPos<=0;n.querySelector("[data-music-down]").disabled=musicPos===musicVisible.length-1;n.querySelector("[data-music-up]").onclick=()=>moveSavedItem("musicTracks",t.id,-1,true,x=>musicFilter==="All activities"||x.category===musicFilter,renderMusic);n.querySelector("[data-music-down]").onclick=()=>moveSavedItem("musicTracks",t.id,1,true,x=>musicFilter==="All activities"||x.category===musicFilter,renderMusic);n.querySelector("[data-music-edit]").onclick=()=>editMusic(t.id);n.querySelector("[data-music-delete]").onclick=()=>{if(confirm(`Delete “${t.title}” from your playlist?`)){state.musicTracks=state.musicTracks.filter(x=>x.id!==t.id);persist();renderMusic();toast("Song deleted")}};el.appendChild(n)})}
 function escapeMusicText(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function resetMusicForm(){editingMusicId=null;["musicTitle","musicArtist","musicUrl"].forEach(id=>document.getElementById(id).value="");document.getElementById("musicCategory").value="Running";document.getElementById("musicFile").value="";document.getElementById("saveMusic").textContent="＋ Add to playlist";document.getElementById("cancelMusicEdit").style.display="none";document.getElementById("musicFormHint").textContent="Your playlist is saved on this device in this browser."}
 function editMusic(id){const t=state.musicTracks.find(x=>x.id===id);if(!t)return;editingMusicId=id;document.getElementById("musicTitle").value=t.title;document.getElementById("musicArtist").value=t.artist||"";document.getElementById("musicUrl").value=t.url||"";document.getElementById("musicCategory").value=t.category||"Other";document.getElementById("musicFile").value="";document.getElementById("saveMusic").textContent="Save changes";document.getElementById("cancelMusicEdit").style.display="inline-block";document.getElementById("musicFormHint").textContent=t.audio?"Choose a new audio file only if you want to replace the existing upload.":"You can update the song details or add an audio file.";window.scrollTo({top:0,behavior:"smooth"})}
@@ -680,9 +791,9 @@ async function getVideo(id){const db=await openVideoDB();return new Promise((res
 async function removeVideo(id){const db=await openVideoDB();return new Promise((resolve,reject)=>{const tx=db.transaction(VIDEO_STORE,"readwrite");tx.objectStore(VIDEO_STORE).delete(id);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
 function blobToDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
 function dataURLToBlob(url){const [head,data]=url.split(",");const mime=(head.match(/data:(.*?);base64/)||[])[1]||"video/mp4";const raw=atob(data),arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return new Blob([arr],{type:mime})}
-function renderVideos(){const list=document.getElementById("videoList");if(!list)return;const items=state.videoEntries||[];document.getElementById("videoCount").textContent=items.length+"/10";document.getElementById("videoDoneCount").textContent=items.filter(v=>v.performed).length;document.getElementById("saveVideo").disabled=items.length>=10;document.getElementById("videoFormHint").textContent=items.length>=10?"You've reached the 10-video limit. Delete a video to add another.":(10-items.length)+" video slots available.";list.innerHTML="";if(!items.length){list.innerHTML='<div class="card sub">No videos saved yet. Use the Add activity video section below to upload your first video.</div>';return}items.slice().reverse().forEach(v=>{const card=document.createElement("article");card.className="video-memory-card";card.innerHTML='<div><div class="session-title-row"><strong class="video-title"></strong><span class="session-date"></span></div><div class="video-meta"></div><video controls playsinline preload="metadata"></video><label class="video-done"><input type="checkbox" class="video-performed"> ✓ Activity performed</label></div><details class="todo-menu session-menu"><summary aria-label="Video options">⋮</summary><div class="todo-menu-options"><button type="button" data-video-delete>🗑 Delete video</button></div></details>';card.querySelector(".video-title").textContent=v.title;card.querySelector(".session-date").textContent=v.category;card.querySelector(".video-meta").textContent=new Date(v.date+"T12:00:00").toLocaleDateString()+" · "+(v.performed?"Performed":"Not marked performed");const video=card.querySelector("video");getVideo(v.id).then(blob=>{if(blob){video.src=URL.createObjectURL(blob);video.onloadeddata=()=>{video.dataset.objectUrl=video.src}}else video.replaceWith(Object.assign(document.createElement("div"),{className:"sub",textContent:"Video file unavailable. Restore it from a backup if you have one."}))}).catch(()=>{});const check=card.querySelector(".video-performed");check.checked=!!v.performed;check.onchange=()=>{v.performed=check.checked;persist();renderVideos()};card.querySelector("[data-video-delete]").onclick=async()=>{if(confirm("Delete this video permanently from this device?")){await removeVideo(v.id);state.videoEntries=state.videoEntries.filter(x=>x.id!==v.id);persist();renderVideos();toast("Video deleted")}};list.appendChild(card)})}
+function renderVideos(){const list=document.getElementById("videoList");if(!list)return;const items=state.videoEntries||[];document.getElementById("videoCount").textContent=items.length+"/10";document.getElementById("videoDoneCount").textContent=items.filter(v=>v.performed).length;document.getElementById("saveVideo").disabled=items.length>=10;document.getElementById("videoFormHint").textContent=items.length>=10?"You've reached the 10-video limit. Delete a video to add another.":(10-items.length)+" video slots available.";list.innerHTML="";if(!items.length){list.innerHTML='<div class="card sub">No videos saved yet. Use the Add activity video section below to upload your first video.</div>';return}items.slice().reverse().forEach(v=>{const card=document.createElement("article");card.className="video-memory-card";card.innerHTML='<div><div class="session-title-row"><strong class="video-title"></strong><span class="session-date"></span></div><div class="video-meta"></div><div class="video-media"></div><label class="video-done"><input type="checkbox" class="video-performed"> ✓ Activity performed</label></div><details class="todo-menu session-menu"><summary aria-label="Video options">⋮</summary><div class="todo-menu-options"><button type="button" data-video-up>↑ Move up</button><button type="button" data-video-down>↓ Move down</button><button type="button" data-video-edit>✏️ Edit details</button><button type="button" data-video-delete>🗑 Delete video</button></div></details>';card.querySelector(".video-title").textContent=v.title;card.querySelector(".session-date").textContent=v.category;card.querySelector(".video-meta").textContent=new Date(v.date+"T12:00:00").toLocaleDateString()+" · "+(v.performed?"Performed":"Not marked performed");const media=card.querySelector(".video-media");if(v.link){const a=document.createElement("a");a.href=v.link;a.target="_blank";a.rel="noopener noreferrer";a.textContent="▶ Open video link";a.className="btn";a.style.display="inline-flex";a.style.marginTop="9px";media.appendChild(a)}else{const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";media.appendChild(video);getVideo(v.id).then(blob=>{if(blob){video.src=URL.createObjectURL(blob);video.onloadeddata=()=>{video.dataset.objectUrl=video.src}}else video.replaceWith(Object.assign(document.createElement("div"),{className:"sub",textContent:"Video file unavailable. Restore it from a backup if you have one."}))}).catch(()=>{})}const check=card.querySelector(".video-performed");check.checked=!!v.performed;check.onchange=()=>{v.performed=check.checked;persist();renderVideos()};const videoPos=items.slice().reverse().findIndex(x=>x.id===v.id);card.querySelector("[data-video-up]").disabled=videoPos<=0;card.querySelector("[data-video-down]").disabled=videoPos===items.length-1;card.querySelector("[data-video-up]").onclick=()=>moveSavedItem("videoEntries",v.id,-1,true,null,renderVideos);card.querySelector("[data-video-down]").onclick=()=>moveSavedItem("videoEntries",v.id,1,true,null,renderVideos);card.querySelector("[data-video-edit]").onclick=()=>{const title=prompt("Edit video title",v.title||"");if(title===null)return;const category=prompt("Edit activity category (Running, Gym, Cycling, Zumba, Other)",v.category||"Other");if(category===null)return;const date=prompt("Edit date (YYYY-MM-DD)",v.date||"");if(date===null)return;const link=prompt("Edit video link (leave blank for uploaded video)",v.link||"");if(link===null)return;let cleanLink="";if(link.trim()){try{const u=new URL(link.trim());if(!["http:","https:"].includes(u.protocol))throw Error();cleanLink=u.href}catch(e){toast("Enter a valid http or https video link");return}}v.title=title.trim()||v.title;v.category=category.trim()||v.category;v.date=date.trim()||v.date;v.link=cleanLink;persist();renderVideos();toast("Video details updated")};card.querySelector("[data-video-delete]").onclick=async()=>{if(confirm("Delete this video permanently from this device?")){await removeVideo(v.id);state.videoEntries=state.videoEntries.filter(x=>x.id!==v.id);persist();renderVideos();toast("Video deleted")}};list.appendChild(card)})}
 document.getElementById("videoDate").value=localToday();
-document.getElementById("saveVideo").onclick=async()=>{const title=document.getElementById("videoTitle").value.trim(),file=document.getElementById("videoFile").files[0];if(!title){toast("Enter a video or activity name");return}if(!file){toast("Choose a video first");return}if(!(file.type||"").startsWith("video/")){toast("Choose a video file");return}if(file.size>20*1024*1024){toast("Choose a video up to 20 MB");return}if((state.videoEntries||[]).length>=10){toast("Maximum 10 videos. Delete one to add another.");return}const id="video-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);const btn=document.getElementById("saveVideo");btn.disabled=true;try{await putVideo(id,file);state.videoEntries.push({id,title,category:document.getElementById("videoCategory").value,date:document.getElementById("videoDate").value||localToday(),performed:false});persist();renderVideos();document.getElementById("videoTitle").value="";document.getElementById("videoFile").value="";toast("Video saved") }catch(e){await removeVideo(id).catch(()=>{});toast("Could not save video. Check available device storage.")}finally{btn.disabled=(state.videoEntries||[]).length>=10}};
+document.getElementById("saveVideo").onclick=async()=>{const title=document.getElementById("videoTitle").value.trim(),file=document.getElementById("videoFile").files[0],rawLink=document.getElementById("videoLink").value.trim();if(!title){toast("Enter a video or activity name");return}if(!file&&!rawLink){toast("Upload a video or add a video link");return}if(file&&rawLink){toast("Use either an uploaded file or a link, not both");return}if(file&&!(file.type||"").startsWith("video/")){toast("Choose a video file");return}if(file&&file.size>20*1024*1024){toast("Choose a video up to 20 MB");return}let link="";if(rawLink){try{const u=new URL(rawLink);if(!["http:","https:"].includes(u.protocol))throw Error();link=u.href}catch(e){toast("Enter a valid http or https video link");return}}if((state.videoEntries||[]).length>=10){toast("Maximum 10 videos. Delete one to add another.");return}const id="video-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);const btn=document.getElementById("saveVideo");btn.disabled=true;try{if(file)await putVideo(id,file);state.videoEntries.push({id,title,category:document.getElementById("videoCategory").value,date:document.getElementById("videoDate").value||localToday(),performed:false,link});persist();renderVideos();document.getElementById("videoTitle").value="";document.getElementById("videoFile").value="";document.getElementById("videoLink").value="";toast("Video saved") }catch(e){if(file)await removeVideo(id).catch(()=>{});toast("Could not save video. Check available device storage.")}finally{btn.disabled=(state.videoEntries||[]).length>=10}};
 async function exportData(){try{const backup=JSON.parse(JSON.stringify(state));backup.videoFiles={};for(const v of (state.videoEntries||[])){const b=await getVideo(v.id);if(b)backup.videoFiles[v.id]=await blobToDataURL(b)}let blob=new Blob([JSON.stringify({app:"Fit Miles & Muscle",version:9,progress:backup},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fit-miles-muscle-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Backup exported with saved videos")}catch(e){toast("Could not export video backup. Try fewer or smaller clips.")}}
 document.getElementById("restoreBtn").onclick=()=>document.getElementById("restoreFile").click();
 document.getElementById("restoreFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),s=d.progress||d;if(!s.logs||typeof s.logs!=="object")throw Error();state={...fresh(),...s};state.videoEntries=state.videoEntries||[];if(s.videoFiles){for(const [id,url] of Object.entries(s.videoFiles)){await putVideo(id,dataURLToBlob(url))}delete state.videoFiles;}if(state.challengeSetVersion!==4){state.challengeDone=[];state.challengeCompletions=state.challengeCompletions||{};state.challengeSetVersion=4;}
@@ -710,7 +821,37 @@ document.getElementById("gpsStop").onclick=()=>{if(!gpsActive)return;gpsElapsed+
 document.getElementById("gpsSave").onclick=()=>{if(gpsActive||gpsMeters<20)return;let today=localToday(),km=(gpsMeters/1000).toFixed(2),time=gpsFmt(gpsElapsed),existing=state.logs[today];if(existing?.saved&&!confirm("A run is already saved for today. Replace it with this GPS run?"))return;state.logs[today]={km,time,effort:"GPS tracked",date:today,notes:"Recorded with in-app GPS tracker",saved:true};persist();toast("GPS run saved to Run Diary");showPage("log")};
 document.getElementById("gpsReset").onclick=()=>{if(gpsActive){toast("Stop the run before resetting");return}gpsMeters=0;gpsElapsed=0;gpsPoints=[];gpsLast=null;gpsRefresh();gpsDraw();document.getElementById("gpsStatus").textContent="Ready to run";document.getElementById("gpsHint").textContent="Allow location access and keep this page open while tracking."};
 document.getElementById("reminderTime").value=state.reminderTime;document.getElementById("reminderEnabled").value=state.reminder;document.getElementById("runDate").value=localToday();
-gpsRefresh();gpsDraw();renderDashboard();renderSavedLogs();renderReports();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderTodos();renderChallenges();renderAchievements();renderProfile();renderMoments();renderMusic();renderVideos();fillLog();
+
+// Original FIT MILES & MUSCLE discipline quotes: one daily quote plus a manual next button.
+const homeMindsetQuotes=[
+  "Show up when it is easy. Show up when it is hard. That is how discipline is built.",
+  "Your goals do not need a perfect day. They need your next honest effort.",
+  "Train with patience. Progress is earned in sessions nobody applauds.",
+  "Motivation starts the movement. Discipline brings you back tomorrow.",
+  "Keep the promise you made to yourself, especially on ordinary days.",
+  "A strong routine is built by small decisions repeated with intention.",
+  "Do not chase someone else's pace. Build a standard you can sustain.",
+  "Rest with purpose. Return with intent. Consistency needs both.",
+  "One missed session is a moment. Giving up is a decision. Begin again.",
+  "Measure today by the effort you controlled, not the applause you received.",
+  "Make your habits louder than your excuses.",
+  "Every rep, every step, every return is a vote for the person you are becoming.",
+  "Discipline is choosing the work that matters over the comfort that fades.",
+  "Start where you are. Work with what you have. Repeat with patience.",
+  "The finish line is a moment. The character built on the way is yours to keep."
+];
+let homeQuoteIndex=(Math.floor(Date.now()/86400000)+new Date().getTimezoneOffset())%homeMindsetQuotes.length;
+const homeMotivationArt=[
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#10291f"/><stop offset="1" stop-color="#55704d"/></linearGradient></defs><rect width="900" height="360" fill="url(#g)"/><circle cx="720" cy="72" r="42" fill="#e1c98f" opacity=".8"/><path d="M0 285L180 170 310 255 470 120 650 270 790 165 900 240V360H0Z" fill="#263e30"/><path d="M0 310H900" stroke="#e1c98f" stroke-width="3" opacity=".6"/><g fill="#e7d39d" transform="translate(430 90)"><circle cx="0" cy="0" r="22"/><path d="M-12 27L18 36 48 105 20 116 -2 68 -30 120 -56 105 -28 42Z"/><path d="M-8 110L-35 205 -58 202 -37 110M18 111L68 188 48 203 0 133"/><path d="M15 39L82 80 70 97 10 67" stroke="#e7d39d" stroke-width="18" fill="none"/></g><text x="42" y="315" fill="#fff" font-size="22" font-family="Arial" letter-spacing="7">ONE MORE STEP</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#1a2e25"/><stop offset="1" stop-color="#6e6044"/></linearGradient></defs><rect width="900" height="360" fill="url(#g)"/><path d="M0 280H900" stroke="#d9c18b" stroke-width="4"/><g fill="none" stroke="#e5d3a5" stroke-width="18" stroke-linecap="round"><path d="M310 165H590M350 115V215M550 115V215"/><path d="M360 115H540M360 215H540" opacity=".3"/></g><g fill="#e5d3a5"><circle cx="450" cy="92" r="27"/><path d="M423 126L478 126 510 220 470 235 445 170 415 235 378 220Z"/></g><text x="42" y="315" fill="#fff" font-size="22" font-family="Arial" letter-spacing="7">EARN YOUR STRENGTH</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#102a2a"/><stop offset="1" stop-color="#577c70"/></linearGradient></defs><rect width="900" height="360" fill="url(#g)"/><circle cx="730" cy="70" r="38" fill="#e5d09b"/><path d="M0 265L160 110 300 245 470 90 650 265 790 150 900 245V360H0Z" fill="#203e36"/><g fill="none" stroke="#e8d5a5" stroke-width="12"><circle cx="380" cy="225" r="58"/><circle cx="550" cy="225" r="58"/><path d="M380 225L440 130 500 225 380 225 465 225 550 225 490 125 440 130"/></g><text x="42" y="315" fill="#fff" font-size="22" font-family="Arial" letter-spacing="7">FIND YOUR RHYTHM</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#33283b"/><stop offset="1" stop-color="#a06e58"/></linearGradient></defs><rect width="900" height="360" fill="url(#g)"/><circle cx="730" cy="75" r="48" fill="#f0d59a" opacity=".8"/><g fill="#f4dfb0" transform="translate(460 95)"><circle cy="0" r="23"/><path d="M-12 28L18 40 40 105 10 117 -4 75 -32 120 -58 102 -28 43Z"/><path d="M-6 40L-92 4 -82 -14 6 8M15 42L90 -12 104 8 30 70" stroke="#f4dfb0" stroke-width="18" fill="none"/><path d="M-8 112L-55 190 -76 178 -31 102M15 112L78 170 59 190 0 137"/></g><path d="M0 280Q210 210 420 280T900 265V360H0Z" fill="#372d35"/><text x="42" y="315" fill="#fff" font-size="22" font-family="Arial" letter-spacing="7">MOVE WITH JOY</text></svg>`
+];
+function showHomeQuote(){const idx=(homeQuoteIndex+homeMindsetQuotes.length)%homeMindsetQuotes.length;const el=document.getElementById("homeQuoteText");if(el)el.textContent=homeMindsetQuotes[idx];const art=document.getElementById("homeQuoteArt");if(art)art.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(homeMotivationArt[idx%homeMotivationArt.length]);}
+document.getElementById("nextHomeQuote")?.addEventListener("click",()=>{homeQuoteIndex=(homeQuoteIndex+1)%homeMindsetQuotes.length;showHomeQuote()});
+showHomeQuote();
+
+gpsRefresh();gpsDraw();renderDashboard();renderSavedLogs();renderGym();renderActivityLogs("cycling");renderActivityLogs("zumba");renderTodos();renderChallenges();renderAchievements();renderProfile();renderMoments();renderMusic();renderVideos();fillLog();
 </script>
 
 <script>
